@@ -361,6 +361,11 @@
   .war-stat .v{font-size:14px;color:#ffe9b0;font-variant-numeric:tabular-nums;line-height:1.35}
   .gd-stage{position:relative;border:3px solid #0a0712;border-radius:3px;overflow:hidden;background:#0d0a17;box-shadow:inset 0 0 0 2px #33264f,0 4px 0 rgba(0,0,0,.5)}
   .gd-stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer}
+  .gd-loot{margin:7px 0 3px;font-size:12.8px;line-height:1.55;color:#c8b8ee;min-height:20px}
+  .gd-loot b{color:#ffe08a;font-weight:400}
+  .gd-loot .crown{color:#ffe9a8}
+  .gd-loot.bump{animation:lootPop .6s ease-out}
+  @keyframes lootPop{0%{transform:translateY(5px);opacity:.25}60%{opacity:1}100%{transform:none}}
   .gd-bar{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
   .gd-bar button{font-family:inherit;font-size:12.5px;padding:7px 14px;border-radius:2px;background:#241b3c;border:2px solid #0a0712;color:#c8b8ee;box-shadow:0 3px 0 rgba(0,0,0,.4);cursor:pointer}
   .gd-bar button.primary{background:linear-gradient(#ffd980,#c8901f);color:#2a1d05}
@@ -371,6 +376,9 @@
   .gd-build button{flex:1 1 110px;font-family:inherit;font-size:11.5px;padding:7px 6px;border-radius:2px;background:#241b3c;border:2px solid #0a0712;color:#b8a7df;box-shadow:0 3px 0 rgba(0,0,0,.4);cursor:pointer}
   .gd-build button.can{background:linear-gradient(#ffd980,#c8901f);color:#2a1d05}
   .gd-build button .cn{display:block;font-size:12px;margin-top:2px;opacity:.85}
+  .gd-build button.del{flex:0 0 auto;background:#3a1f28;color:#e2a0ae}
+  .gd-build button.del.armed{background:#8a2436;color:#ffe6ea}
+  .gd-build .gd-tip{flex:1 1 100%}
   .ex-slotbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
   .ex-slotbar button{font-family:inherit;font-size:11.5px;padding:6px 10px;border-radius:2px;background:#241b3c;border:2px solid #0a0712;color:#c8b8ee;box-shadow:0 3px 0 rgba(0,0,0,.4);cursor:pointer}
   .ex-slotbar button:disabled{opacity:.5;cursor:not-allowed}
@@ -396,6 +404,52 @@
     flex:0 0 auto;font-family:inherit;font-size:12px;padding:7px 10px;cursor:pointer;
     background:#241b3c;border:2px solid #0a0712;color:#c9b6ec;border-radius:2px;
   }
+  /* ===== 守卫：整屏塔防 ===== */
+  /* 战斗模式：藏掉城镇画面，只留战斗/远征画面 */
+body.war-mode .stage{display:none}
+#panel-exp .ex-stage{position:relative;margin:0 0 6px;border:2px solid #0a0712;border-radius:3px;background:#0d0a17;overflow:hidden}
+#panel-exp .ex-stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#panel-exp .ex-cap{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;font-size:11px;line-height:1.5;color:#f0e4c8;background:linear-gradient(180deg,rgba(9,6,18,0),rgba(9,6,18,.8));text-align:center}
+#panel-guard{margin:0 0 6px}
+  #panel-guard .gd-stage{border:2px solid #0a0712;border-radius:3px;background:#0d0a17;overflow:visible}
+  .gd-cv{position:relative;line-height:0}
+  #panel-guard .gd-stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+  .gd-hud{position:absolute;left:5px;right:5px;top:5px;display:flex;gap:4px;align-items:flex-start;pointer-events:none;font-size:10.5px;letter-spacing:0}
+  .gd-hud .chip{background:rgba(11,8,20,.76);border:1px solid rgba(150,130,220,.30);border-radius:2px;padding:3px 6px;line-height:1.25;color:#c9bcec;white-space:nowrap}
+  .gd-hud .chip b{color:#ffe08a;font-size:12.5px;margin-left:4px;font-variant-numeric:tabular-nums}
+  .gd-hud .chip.hp{flex:1;min-width:64px;overflow:hidden}
+  .gd-hpbar{height:4px;margin-top:3px;background:#2a1f3f;border-radius:2px;overflow:hidden}
+  .gd-hpbar i{display:block;height:100%;width:100%;background:#7be08a;transition:width .22s linear,background .22s}
+  .gd-loot{position:absolute;left:50%;top:32px;transform:translateX(-50%);max-width:92%;margin:0;padding:4px 9px;border-radius:3px;background:rgba(11,8,20,.84);border:1px solid rgba(160,140,230,.32);font-size:10.5px;line-height:1.5;color:#c8b8ee;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+  .gd-loot.on{opacity:1}
+  .gd-loot b{color:#ffe08a;font-weight:400}
+  .gd-loot .crown{color:#ffe9a8}
+  .gd-loot.bump{animation:lootPop .6s ease-out}
+  .gd-hint{padding:5px 8px 0;background:#100c1c;font-size:10.5px;line-height:1.5;color:#a99ad0;text-align:center}
+  .gd-dock{display:flex;gap:4px;padding:4px 5px 5px;background:#100c1c;flex-wrap:wrap;align-items:flex-end;line-height:1.2}
+  .gd-dock button{font-family:inherit;font-size:10.5px;padding:6px 6px;border-radius:2px;background:rgba(36,27,60,.95);border:2px solid #0a0712;color:#c8b8ee;box-shadow:0 3px 0 rgba(0,0,0,.42);cursor:pointer;flex:1 1 auto;white-space:nowrap}
+  .gd-dock button.primary{background:linear-gradient(#ffd980,#c8901f);color:#2a1d05}
+  .gd-dock button.on{background:#3a2a63;color:#ffe9b0;border-color:var(--line2)}
+  .gd-dock button:disabled{opacity:.55;cursor:not-allowed}
+  .gd-dock button span{display:block;font-size:9.5px;margin-top:1px;opacity:.85}
+  .ex-link{margin:0 0 10px;padding:7px 10px;border-radius:2px;background:linear-gradient(90deg,#2a1f45,#1d1631);border:1px solid #43346a;font-size:11.5px;color:#bdb0dd;line-height:1.5}
+  .ex-link b{color:#ffd45c;font-weight:400}
+  .gd-note-t{font-family:inherit;font-size:11px;padding:2px 8px;border-radius:2px;background:#241b3c;border:1px solid #43346a;color:#a99cc8;cursor:pointer;margin-bottom:4px}
+  .gd-note-t i{font-style:normal;opacity:.7;margin-left:2px}
+  .gd-note-s{font-size:11px;color:#8d7fae;margin-left:4px}
+  .gd-note-b{display:none}
+  .gd-note.open .gd-note-b{display:inline}
+  .gd-build{position:absolute;z-index:6;width:190px;display:none;flex-direction:column;gap:4px;padding:6px;border-radius:3px;background:rgba(13,9,24,.97);border:1px solid #4a3a72;box-shadow:0 4px 0 rgba(0,0,0,.5),inset 0 0 0 1px #2a2044}
+  .gd-build.show{display:flex}
+  #panel-guard .gd-build button{flex:0 0 auto;width:100%;text-align:left;font-family:inherit;font-size:11px;line-height:1.3;padding:5px 6px;border-radius:2px;background:#241b3c;border:1px solid #43346a;color:#b8a7df;box-shadow:none;cursor:pointer;display:flex;justify-content:space-between;gap:6px;align-items:center}
+  #panel-guard .gd-build button .cn{display:inline;font-size:9.5px;margin:0;opacity:.92;white-space:nowrap}
+  #panel-guard .gd-build .gd-tip{flex:0 0 auto;padding:1px 2px;font-size:10px;line-height:1.45}
+  .gd-build button.can{background:linear-gradient(#ffd980,#c8901f);color:#2a1d05;border-color:#0a0712}
+  .gd-build button.del{background:#3a1f28;color:#e2a0ae;border-color:#55303a}
+  .gd-build button.del.armed{background:#8a2436;color:#ffe6ea}
+  .gd-build .cn{font-size:9.5px;opacity:.9;white-space:nowrap}
+  .gd-build .gd-tip{font-size:10px;color:#b8a7df;line-height:1.45}
+
   /* ===== 移动端手感 ===== */
   html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   button,.tab,.tabbar,.res,.attr,.world-card{touch-action:manipulation}
@@ -534,45 +588,64 @@
     </section>
 
     <section class="panel" id="panel-guard">
-      <div class="war-head">
-        <div class="war-stat"><div class="k">最高波次</div><div class="v" id="gd-best">0</div></div>
-        <div class="war-stat"><div class="k">王宫耐久</div><div class="v" id="gd-hpv">0 / 0</div></div>
-        <div class="war-stat"><div class="k">当前波次</div><div class="v" id="gd-wave">0</div></div>
-        <div class="war-stat"><div class="k">无伤连击</div><div class="v" id="gd-combo">0</div></div>
+      <div class="gd-stage">
+        <div class="gd-cv">
+        <canvas id="gdCanvas" width="720" height="470"></canvas>
+        <div class="gd-hud">
+          <div class="chip">波次<b id="gd-wave">0</b></div>
+          <div class="chip">最高<b id="gd-best">0</b></div>
+          <div class="chip">连击<b id="gd-combo">0</b></div>
+          <div class="chip hp">耐久<b id="gd-hpv">0 / 0</b>
+            <div class="gd-hpbar"><i id="gd-hpfill"></i></div>
+          </div>
+        </div>
+        <div class="gd-loot" id="gd-loot">清一波后这里显示这一波的收获</div>
+        <div class="gd-build" id="gd-build"></div>
+        </div>
+        <div class="gd-hint" id="gd-hint">点战场上闪烁的 + 号塔位建造</div>
+        <div class="gd-dock">
+          <button id="gd-start" class="primary" type="button">开 战</button>
+          <button id="gd-auto" type="button">自动 · 关</button>
+          <button id="gd-rain" type="button">箭雨<span id="gd-rain-cd">就绪</span></button>
+          <button id="gd-frost" type="button">霜封<span id="gd-frost-cd">就绪</span></button>
+          <button id="gd-repair" type="button">修补<span id="gd-repair-cd">就绪</span></button>
+        </div>
       </div>
-      <div class="gd-stage"><canvas id="gdCanvas" width="480" height="180"></canvas></div>
-      <div class="gd-bar">
-        <button id="gd-start" class="primary" type="button">开 战</button>
-        <button id="gd-auto" type="button">自动开波 · 关</button>
-        <span class="gd-tip" id="gd-tip">敌人走到王宫会扣耐久</span>
-      </div>
-      <div class="gd-skills">
-        <button id="gd-rain" type="button">箭雨<span id="gd-rain-cd">就绪</span></button>
-        <button id="gd-frost" type="button">霜封<span id="gd-frost-cd">就绪</span></button>
-        <button id="gd-repair" type="button">修补<span id="gd-repair-cd">就绪</span></button>
-      </div>
-      <div class="gd-build" id="gd-build"></div>
-      <div class="note" style="margin-top:6px">
-        敌人从右侧沿王道进攻王宫。塔的伤害吃国王武力、兵营、学院、军械加成；每清一波的奖励、每 10 波的首通王冠都会回到主线。
+      <div class="note gd-note" id="gd-note" style="margin:7px 0 0;font-size:11.5px">
+        <button type="button" class="gd-note-t" id="gd-note-t">玩法说明 <i>▾</i></button> <span class="gd-note-s">金边塔位优先 · 塔压的路越长收益越高 · 战功可在远征页换军械</span>
+        <span class="gd-note-b" id="gd-note-b">
+        敌军从右侧城门沿王道绕行到王宫，屏幕越高塔位越多。塔的价值只看射程圈压住了多长的王道——金边塔位能压住三成以上，先占它再补别处；面板里的「覆盖 X%」就是这座塔能打到多少路。升级既加伤害也加射程，射程圈会一起变大。每清一波结算 (8 + 波次×1.2) 秒产量、一半木石，无伤连击每层 +8%，每 10 波首通给王冠，第 10 波起有督军压阵。
+        </span>
       </div>
     </section>
 
     <section class="panel" id="panel-exp">
+      <div class="ex-stage">
+        <canvas id="exCanvas" width="720" height="300"></canvas>
+        <div class="ex-cap" id="exCap">王宫广场 · 军队整装待发</div>
+      </div>
       <div class="war-head">
         <div class="war-stat"><div class="k">总战力</div><div class="v" id="ex-power">0</div></div>
         <div class="war-stat"><div class="k">远征队</div><div class="v" id="ex-slots">0 / 1</div></div>
         <div class="war-stat"><div class="k">战功</div><div class="v" id="ex-merit">0</div></div>
         <div class="war-stat"><div class="k">胜场</div><div class="v" id="ex-total">0</div></div>
       </div>
+      <div class="ex-link" id="ex-link">守卫最高 0 波 · 战备 +0% 战力｜战功换军械，军械永久加强守卫</div>
       <div class="sec-title">兵团养成</div>
       <div id="armyList"></div>
       <div class="ex-slotbar">
         <span class="gd-tip">战力 = 兵种等级 × 权重，再乘兵营、观星台、行军、国王武力加成</span>
         <button id="ex-slot" type="button">解锁第 2 队 · 25 冠</button>
       </div>
+      <div class="sec-title">军械库 <span style="color:#7d6aa8;font-size:12px">战功 → 守卫永久加成</span></div>
+      <div id="armoryList"></div>
       <div class="sec-title">军团长</div>
       <div id="genList"></div>
       <div class="sec-title">远征目标</div>
+      <div class="autobar">
+        <button class="auto" id="ex-auto" type="button">自动派遣 · 关</button>
+        <span class="auto-tip">空闲的远征队自动出发：先抢还没首通的王冠，再挑「奖励 ÷ 耗时」最高的目标</span>
+      </div>
       <div id="regionList"></div>
       <div class="sec-title">在途远征</div>
       <div id="expActive"><div class="note">目前没有远征队在途。</div></div>
@@ -688,7 +761,7 @@ var BUILDINGS = [
     desc:'把山岩敲成方块，堆成城墙的料。', prod:'+0.55 石料/秒',
     unlock:function(s){ return s.buildings.lumber >= 1; } },
   { id:'house',    name:'民居', icon:'house',      cost:{wood:60, stone:20},          scale:1.17,
-    desc:'住进臣民，王国才活了起来。', prod:'+0.22 金币/秒 · 集市 +5%',
+    desc:'住进臣民，王国才活了起来。', prod:'+0.22 金币/秒 · 集市 +5% · 居民 +4',
     unlock:function(s){ return s.buildings.quarry >= 1; } },
   { id:'market',   name:'集市', icon:'market',     cost:{gold:80, wood:50},           scale:1.18,
     desc:'叫卖声传遍街角，钱袋越来越沉。', prod:'+0.55 金币/秒',
@@ -757,9 +830,9 @@ var TALENTS = [
   { id:'drill',    name:'训练有素', max:10, cost:function(l){ return 4+l*2; },
     desc:function(l){ return '国王训练成本 -' + (l*4) + '%'; } },
   { id:'forge',    name:'王冠锻造', max:10, cost:function(l){ return 5+l*3; },
-    desc:function(l){ return '加冕王冠 +' + (l*8) + '%'; } },
+    desc:function(l){ return '加冕王冠 +' + (l*5) + '%'; } },
   { id:'eternal',  name:'永恒王权', max:Infinity, hidden:true,
-    cost:function(l){ return Math.ceil(5 * Math.pow(1.22, l)); },
+    cost:function(l){ return Math.ceil(5 * Math.pow(1.15, l)); },
     desc:function(l){ return '全部产量 +' + (l*8) + '% · 无上限，王冠永远有去处'; } }
 ];
 function tLv(id){ return (S && S.talents && S.talents[id]) || 0; }
@@ -865,7 +938,7 @@ function newGame(){
     crowns: 0, totalCrowns: 0, reign: 0,
     runGold: 0,
     stats: { goldTotal:0, woodTotal:0, stoneTotal:0, clicks:0, offlines:0, started: Date.now() },
-    auto: { build:false, talent:false, king:false },
+    auto: { build:false, talent:false, king:false, exp:false },
     merit: 0,
     army: { inf:0, arc:0, cav:0, mage:0 },
     guard: { best:0, towers:[null,null,null,null,null,null], auto:false },
@@ -891,14 +964,16 @@ function production(){
         * (1 + tLv('harvest') * 0.20)
         * (1 + tLv('eternal') * 0.08)
         * (1 + tLv('march') * 0.05)
-        * (1 + S.totalCrowns * 0.10)
+        * crownMult(S.totalCrowns)
         * (1 + kingLv('wisdom') * 0.02);
 
   // 木材与石料互相补给：一边扩建得快，另一边的活也跟着多
   var marketBoost = 1 + Math.sqrt(b.market + 1) * 0.05;
   var forestM = 1 + tLv('forest') * 0.12;
-  var wood  = b.lumber * 0.75 * (1 + Math.sqrt(b.quarry + 1) * 0.08) * marketBoost * forestM * g;
-  var stone = b.quarry * 0.55 * (1 + Math.sqrt(b.lumber + 1) * 0.08) * marketBoost * forestM * g;
+  // 居民上工：每 1 名居民给木材与石料 +0.1%，最多 +200%
+  var popM = 1 + Math.min(2, popCount() * 0.001);
+  var wood  = b.lumber * 0.75 * (1 + Math.sqrt(b.quarry + 1) * 0.08) * marketBoost * forestM * g * popM;
+  var stone = b.quarry * 0.55 * (1 + Math.sqrt(b.lumber + 1) * 0.08) * marketBoost * forestM * g * popM;
 
   // 城镇收入：民居纳税 + 集市交易
   var houseGold  = 0.22;
@@ -999,10 +1074,21 @@ function buyBuilding(id){
    加冕（转生）
    ========================================================= */
 var CROWN_BASE = 1.2e5;
+var CROWN_LOG = 8;           // 国库收入每翻 10 倍，折算的王冠数
+/* 王冠全局加成：亚线性，多轮加冕后不会线性爆炸 */
+function crownMult(C){
+  return 1 + 0.35 * Math.pow(C || 0, 0.55);
+}
+/* 加冕门槛：随累计王冠抬高，每轮都要在更高的产能上起跳 */
+function crownNeed(){
+  return CROWN_BASE * Math.pow(1 + S.totalCrowns * 0.45, 0.9);
+}
 function crownGain(){
-  if(S.runGold < CROWN_BASE) return 0;
-  var m = (1 + kingLv('glory') * 0.02) * (1 + tLv('forge') * 0.08);
-  return Math.floor(Math.sqrt(S.runGold / CROWN_BASE) * m);
+  var need = crownNeed();
+  if(S.runGold < need) return 0;
+  var m = (1 + kingLv('glory') * 0.01) * (1 + tLv('forge') * 0.05);
+  // 对数收益：深挖 10 倍只多给 8 顶左右，避免越推越离谱
+  return Math.floor(CROWN_LOG * Math.log(S.runGold / need) / Math.LN10 * m);
 }
 function doCrown(){
   var g = crownGain();
@@ -1039,7 +1125,7 @@ var KING_ATTRS = [
       return '离线效率 +' + (l*2) + '%（无上限）· 建筑价格 -' + ((1 - off) * 100).toFixed(0) + '%';
     } },
   { id:'glory',  name:'王冠收益', mark:'冠', base:280, scale:1.165,
-    desc:function(l){ return '加冕王冠 +' + (l*2) + '%'; } }
+    desc:function(l){ return '加冕王冠 +' + (l*1) + '%'; } }
 ];
 var KING_BY = {};
 KING_ATTRS.forEach(function(a){ KING_BY[a.id] = a; });
@@ -1096,7 +1182,7 @@ function updateKingUI(){
   $('#king-rank').textContent = '国王总等级 ' + kingTotal();
   $('#king-sub').textContent =
     '点击 +' + (kingLv('might')*3) + '% · 产量 +' + (kingLv('wisdom')*2) + '% · 离线 +' +
-    (kingLv('virtue')*2) + '% · 王冠 +' + (kingLv('glory')*2) + '%';
+    (kingLv('virtue')*2) + '% · 王冠 +' + (kingLv('glory')*1) + '%';
   Array.prototype.forEach.call(document.querySelectorAll('#attrList .attr'), function(row){
     var id = row.getAttribute('data-id');
     var a = KING_BY[id];
@@ -1229,7 +1315,7 @@ function autoStepKing(){
   }
   return bought > 0;
 }
-var autoTimers = { build: 0, talent: 0, king: 0 };
+var autoTimers = { build: 0, talent: 0, king: 0, exp: 0 };
 function runAuto(dt){
   if(!S || !S.auto) return false;
   var changed = false;
@@ -1259,17 +1345,25 @@ function runAuto(dt){
     }
   } else autoTimers.king = 0;
 
+  if(S.auto.exp){
+    autoTimers.exp += dt;
+    if(autoTimers.exp >= 0.5){
+      autoTimers.exp = 0;
+      if(expAutoStep()) changed = true;
+    }
+  } else autoTimers.exp = 0;
+
   if(changed && S.auto.build) refreshBuildings();
   return changed;
 }
-var AUTO_MAP = [['build','#auto-build'], ['talent','#auto-talent'], ['king','#auto-king']];
+var AUTO_MAP = [['build','#auto-build','自动升级'], ['talent','#auto-talent','自动升级'], ['king','#auto-king','自动升级'], ['exp','#ex-auto','自动派遣']];
 function syncAutoUI(){
   for(var i = 0; i < AUTO_MAP.length; i++){
     var el = $(AUTO_MAP[i][1]);
     if(!el) continue;
     var on = !!(S && S.auto && S.auto[AUTO_MAP[i][0]]);
     el.classList.toggle('on', on);
-    el.textContent = '自动升级 · ' + (on ? '开' : '关');
+    el.textContent = (AUTO_MAP[i][2] || '自动升级') + ' · ' + (on ? '开' : '关');
   }
 }
 function bindAuto(){
@@ -1424,6 +1518,8 @@ function updateTalentsUI(){
       btn.textContent = '已满';
       btn.disabled = true;
       btn.classList.remove('can');
+      row.querySelector('.lv').textContent = (t.max === Infinity ? ('Lv.' + lv) : ('Lv.' + lv + ' / ' + t.max));
+      row.querySelector('.t-desc').textContent = t.desc(lv);
       return;
     }
     var cost = t.cost(lv);
@@ -1502,9 +1598,10 @@ function updateUI(){
   if(totalBuildings(S) === 0){
     hintEl.textContent = '空荡荡的草地，先造一座伐木场';
   } else if(S.buildings.palace < 1){
-    hintEl.textContent = '王国建筑 ' + totalBuildings(S) + ' 座 · 居民 ' + npcCount() + ' 人 · 第 ' + (S.reign + 1) + ' 王朝';
+    hintEl.textContent = '王国建筑 ' + totalBuildings(S) + ' 座 · 居民 ' + fmt(popCount()) + ' 人 · 第 ' + (S.reign + 1) + ' 王朝';
   } else {
-    hintEl.textContent = '居民 ' + npcCount() + ' 人 · 第 ' + (S.reign + 1) + ' 王朝繁荣昌盛';
+    var popB = Math.round(Math.min(2, popCount() * 0.001) * 100);
+    hintEl.textContent = '居民 ' + fmt(popCount()) + ' 人' + (popB > 0 ? '（木石 +' + popB + '%）' : '') + ' · 第 ' + (S.reign + 1) + ' 王朝繁荣昌盛';
   }
 
   $('#sub-tax').textContent   = '+' + fmt(p.clickGold) + ' 金币';
@@ -1516,10 +1613,11 @@ function updateUI(){
   // 王朝面板
   $('#crown-total').textContent = fmt(S.crowns);
   $('#crown-line').textContent = '累计加冕 ' + S.reign + ' 次 · 累计王冠 ' + fmt(S.totalCrowns) +
-    ' · 全产 ×' + fmt(1 + S.totalCrowns * 0.1);
-  var need = Math.max(0, CROWN_BASE - S.runGold);
+    ' · 全产 ×' + fmt(crownMult(S.totalCrowns));
+  var needCrown = crownNeed();
+  var need = Math.max(0, needCrown - S.runGold);
   $('#crown-need').textContent = need > 0
-    ? ('本王朝累计金币 ' + fmt(S.runGold) + ' / ' + fmt(CROWN_BASE) + '（还差 ' + fmt(need) + '）')
+    ? ('本王朝累计金币 ' + fmt(S.runGold) + ' / ' + fmt(needCrown) + '（还差 ' + fmt(need) + '）')
     : ('本王朝累计金币 ' + fmt(S.runGold) + ' · 可获 ' + fmt(cg) + ' 顶王冠');
   var crownBtn = $('#btn-crown');
   crownBtn.disabled = cg < 1;
@@ -1541,7 +1639,7 @@ function updateUI(){
   if(statsEl.children.length === 0){
     statsEl.innerHTML =
       statRow('playtime','游玩时长') + statRow('goldall','累计金币') +
-      statRow('build','建筑总数') + statRow('click','点击次数') +
+      statRow('build','建筑总数') + statRow('pop','居民人数') + statRow('popm','居民产量') + statRow('click','点击次数') +
       statRow('king','国王等级') + statRow('mult','产量倍率');
   }
 }
@@ -1556,6 +1654,8 @@ function updateStats(){
   $('#st-playtime').textContent = fmtTime(sec);
   $('#st-goldall').textContent = fmt(S.stats.goldTotal);
   $('#st-build').textContent = totalBuildings(S);
+  var sp = $('#st-pop'); if(sp) sp.textContent = fmt(popCount());
+  var spm = $('#st-popm'); if(spm) spm.textContent = '+' + Math.round(Math.min(2, popCount() * 0.001) * 100) + '%';
   $('#st-click').textContent = fmt(S.stats.clicks);
   var sk = $('#st-king'); if(sk) sk.textContent = kingTotal();
   $('#st-mult').textContent = '×' + fmt(production().mult);
@@ -1622,6 +1722,7 @@ function floatText(btn, text, color){
    ========================================================= */
 var cv = $('#scene');
 var ctx = cv.getContext('2d');
+if(cv) cv.addEventListener('pointerdown', sceneTap);
 if(ctx) ctx.imageSmoothingEnabled = false;
 
 var SW = 480, SH = 176, GY = 124, PATH_Y = GY + 12, PATH_H = 13;
@@ -1677,8 +1778,8 @@ function bricks(x, y, w, h, c1, c2){
     }
     px(x, yy, w, 1, c2);
   }
-  px(x, y, 1, h, 'rgba(0,0,0,.24)');
-  px(x + w - 1, y, 1, h, 'rgba(0,0,0,.24)');
+  px(x, y, 1, h, 'rgba(0,0,0,.14)');
+  px(x + w - 1, y, 1, h, 'rgba(0,0,0,.14)');
 }
 function planks(x, y, w, h, c1, c2){
   px(x, y, w, h, c1);
@@ -1705,7 +1806,8 @@ function roofTiles(x, y, w, h, c1, c2){
 }
 function winLit(x, y, w, h){
   px(x - 1, y - 1, w + 2, h + 2, '#221a2e');
-  px(x, y, w, h, '#ffc765');
+  var wf = 0.86 + 0.14 * (0.5 + 0.5 * Math.sin(sceneClock() * 1.6 + x * 0.9));
+  px(x, y, w, h, 'rgba(255,199,101,' + wf.toFixed(2) + ')');
   px(x, y, w, 1, '#ffe4a8');
   px(x + Math.floor(w / 2), y, 1, h, 'rgba(96,60,20,.55)');
   px(x, y + Math.floor(h / 2), w, 1, 'rgba(96,60,20,.45)');
@@ -1721,7 +1823,7 @@ function doorArch(x, base, w, h, c1, c2){
   px(x + w - 3, base - Math.floor(h / 2), 1, 1, '#ffd377');
 }
 function shadowBar(x, base, w){
-  px(x, base - 1, w, 2, 'rgba(0,0,0,.30)');
+  px(x, base - 1, w, 2, 'rgba(0,0,0,.17)');
   px(x + 2, base + 1, w - 4, 1, 'rgba(0,0,0,.16)');
 }
 function flagPole(x, baseY, h, col, idx){
@@ -1739,6 +1841,11 @@ function torch(x, y){
   px(x + 1, y - 2, 1, 6, '#84592f');
   px(x, y - 4, 2, 2, '#ffb347');
   px(x + (f > 0.5 ? 0 : 1), y - 6, 1, 2, '#ffe1a0');
+  var te = sceneClock();
+  for(var em = 0; em < 2; em++){
+    var ph2 = (te * 0.85 + x * 0.13 + em * 0.5) % 1;
+    px(x + em + Math.sin(ph2 * 6 + x) * 1.4, y - 6 - ph2 * 10, 1, 1, 'rgba(255,196,120,' + ((1 - ph2) * 0.55).toFixed(2) + ')');
+  }
 }
 function lamp(x, base){
   px(x, base - 20, 2, 20, '#3f3450');
@@ -1807,6 +1914,43 @@ function npcList(){
   return out;
 }
 function npcCount(){ return npcList().length; }
+/* 居民人口：随建筑规模增长（6 位名士只是人口里最显眼的几个） */
+function popCount(){
+  var b = S.buildings || {};
+  return 1
+    + (b.lumber || 0) * 1
+    + (b.quarry || 0) * 1
+    + (b.house || 0) * 4
+    + (b.market || 0) * 3
+    + (b.barracks || 0) * 4
+    + (b.academy || 0) * 3
+    + (b.mint || 0) * 3
+    + (b.palace || 0) * 12
+    + (b.bell || 0) * 4
+    + (b.observatory || 0) * 4;
+}
+var VILLAGER_LOOKS = [
+  { shirt:'#5b7fa8', hair:'#3a2a1c', skin:'#e2b28a', pants:'#3d3358' },
+  { shirt:'#7a4a6b', hair:'#5a3a22', skin:'#dcab84', pants:'#33304d' },
+  { shirt:'#4f7a52', hair:'#2f2118', skin:'#e8bd94', pants:'#3a2b22' },
+  { shirt:'#9a6a3a', hair:'#46301f', skin:'#d79b6a', pants:'#2f2a40' },
+  { shirt:'#6a5aa0', hair:'#2b2018', skin:'#efc8a0', pants:'#3d3358' },
+  { shirt:'#a8544a', hair:'#3f2a1a', skin:'#e6b489', pants:'#33304d' }
+];
+/* 画面上走动的人：名士 + 按人口追加的普通居民（合计最多 12 人） */
+function crowdList(){
+  var out = npcList();
+  var n = Math.max(0, Math.min(6, Math.floor(popCount() / 25)));
+  for(var i = 0; i < n; i++){
+    var L = VILLAGER_LOOKS[i % VILLAGER_LOOKS.length];
+    out.push({
+      id:'v' + i, name:'居民', need:function(){ return true; },
+      shirt:L.shirt, hair:L.hair, skin:L.skin, pants:L.pants,
+      spd:0.78 + (i % 3) * 0.12
+    });
+  }
+  return out;
+}
 
 var NPC_STATE = {};
 function npcStep(d, idx, total){
@@ -1945,6 +2089,22 @@ function drawSky(){
     px(dx, dy, 1, 1, 'rgba(188,180,235,' + da.toFixed(2) + ')');
   }
 
+  // 流云（缓慢横移，压在山脊之上、月亮之下）
+  var clk0 = sceneClock();
+  for(var cl = 0; cl < 3; cl++){
+    var cw = 96 + cl * 54;
+    var cyy = 20 + cl * 26;
+    var cspan = SW + 300;
+    var cx0 = ((hash(cl * 7.3 + 3) * cspan + clk0 * (2.2 + cl * 1.6)) % cspan) - 150;
+    var cal = 0.055 + cl * 0.016;
+    for(var cb = 0; cb < 5; cb++){
+      var bwd = cw * (0.32 + hash(cl * 9.1 + cb * 3.3) * 0.26);
+      var bxx = cx0 + (cb - 2) * cw * 0.21;
+      var byy = cyy + (hash(cl * 4.4 + cb) - 0.5) * 10;
+      glow(bxx, byy, bwd * 0.6, 'rgba(158,158,214,' + cal.toFixed(3) + ')');
+    }
+  }
+
   // 星星
   for(var i = 0; i < STARS.length; i++){
     var s = STARS[i];
@@ -1983,17 +2143,23 @@ function drawSky(){
   px(397, 34, 4, 3, 'rgba(198,180,142,.30)');
   px(393, 40, 3, 2, 'rgba(198,180,142,.24)');
 
-  // 云
+  // 云（像素团絮云，随秒时钟缓慢横移）
+  var clk1 = sceneClock();
   for(var c = 0; c < CLOUDS.length; c++){
     var cl = CLOUDS[c];
-    var cx = ((cl.x + frameNo * cl.sp) % (SW + 110)) - 55;
+    var cx = ((cl.x + clk1 * (1.6 + c * 0.45)) % (SW + 160)) - 80;
     var cy = cl.y;
-    var col = 'rgba(132,122,182,' + cl.a.toFixed(2) + ')';
-    var col2 = 'rgba(150,140,200,' + (cl.a * 1.25).toFixed(2) + ')';
-    px(cx, cy + 3, cl.w, cl.h, col);
-    px(cx + 6, cy, cl.w - 14, cl.h + 3, col);
-    px(cx + 13, cy - 3, cl.w - 28, cl.h + 1, col);
-    px(cx + 8, cy - 1, cl.w - 22, 2, col2);
+    var cw2 = cl.w;
+    var ca = Math.max(0.075, cl.a * 0.95);
+    var ccol = 'rgba(136,128,188,' + ca.toFixed(2) + ')';
+    var ccol2 = 'rgba(158,150,212,' + ca.toFixed(2) + ')';
+    var crim = 'rgba(190,184,238,' + (ca * 0.70).toFixed(2) + ')';
+    circlePx(cx + cw2 * 0.16, cy + 5, Math.round(cw2 * 0.15), ccol);
+    circlePx(cx + cw2 * 0.40, cy + 2, Math.round(cw2 * 0.19), ccol2);
+    circlePx(cx + cw2 * 0.64, cy + 4, Math.round(cw2 * 0.16), ccol);
+    circlePx(cx + cw2 * 0.82, cy + 6, Math.round(cw2 * 0.10), ccol);
+    px(cx + cw2 * 0.06, cy + 7, cw2 * 0.86, 2, ccol);
+    circlePx(cx + cw2 * 0.46, cy - 1, Math.round(cw2 * 0.09), crim);
   }
 
   // 地平线暖雾
@@ -2003,6 +2169,9 @@ function drawSky(){
   hg.addColorStop(1, 'rgba(150,96,120,.16)');
   ctx.fillStyle = hg;
   ctx.fillRect(0, GY - 54, SW, 60);
+
+  // 夜行的蝙蝠
+  sceneBats();
 }
 
 /* ---------------- 远景 ---------------- */
@@ -2116,7 +2285,7 @@ function drawGround(){
       var base = tone === 0 ? '#6d5f52' : (tone === 1 ? '#615347' : '#67594c');
       px(xx + 1, sy, cw - 2, 5, base);
       px(xx + 1, sy, cw - 2, 1, '#82735f');
-      px(xx + 1, sy + 4, cw - 2, 1, 'rgba(0,0,0,.30)');
+      px(xx + 1, sy + 4, cw - 2, 1, 'rgba(0,0,0,.17)');
       if(hash(row * 7.7 + r) > 0.70) px(xx + 3 + Math.floor(hash(row * 3.3) * (cw - 7)), sy + 2, 2, 2, '#544839');
       if(hash(row * 2.3 + r * 4) > 0.80) px(xx + 4, sy + 1, cw - 10, 1, 'rgba(190,180,160,.12)');
       xx += cw;
@@ -2154,6 +2323,150 @@ function backRow(){
 }
 
 /* ---------------- 场景主绘制 ---------------- */
+/* ---------- 场景氛围 ---------- */
+function drawCampfire(x, base){
+  var t = sceneClock();
+  var fl = 0.55 + 0.45 * Math.sin(t * 7.3) * Math.sin(t * 3.1 + 1.7);
+  glow(x, base - 4, 16, 'rgba(255,158,70,' + (0.14 + fl * 0.12).toFixed(2) + ')');
+  px(x - 5, base - 2, 11, 2, '#4a3524');
+  px(x - 3, base - 3, 7, 2, '#6b4a2a');
+  px(x - 2, base - 6, 5, 4, 'rgba(255,140,50,.92)');
+  px(x - 1, base - 9 - Math.round(fl * 2), 3, 5, 'rgba(255,196,96,.95)');
+  px(x, base - 11 - Math.round(fl * 3), 1, 3, 'rgba(255,238,180,.92)');
+  for(var i = 0; i < 3; i++){
+    var ph = (t * 0.7 + i * 0.33) % 1;
+    px(x + Math.sin(ph * 8 + i) * 2.4, base - 8 - ph * 12, 1, 1, 'rgba(255,190,110,' + ((1 - ph) * 0.6).toFixed(2) + ')');
+  }
+}
+function sceneClock(){
+  return (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) / 1000;
+}
+function sceneBats(){
+  var t = sceneClock();
+  for(var i = 0; i < 2; i++){
+    var cyc = 17 + i * 7;
+    var ph = (t + i * 9) % cyc;
+    if(ph > 9) continue;
+    var p = ph / 9;
+    var bx = -16 + p * (SW + 32);
+    var by = 32 + i * 24 + Math.sin(t * 1.5 + i) * 5;
+    var flap = Math.sin(t * 11 + i * 2);
+    var col = 'rgba(14,10,26,.92)';
+    px(bx, by, 3, 2, col);
+    if(flap > 0){
+      px(bx - 3, by - 1, 3, 1, col);
+      px(bx + 3, by - 1, 3, 1, col);
+    } else {
+      px(bx - 3, by + 1, 3, 1, col);
+      px(bx + 3, by + 1, 3, 1, col);
+    }
+  }
+}
+function smokePlume(x, y, idx){
+  var t = sceneClock();
+  for(var i = 0; i < 5; i++){
+    var ph = (t * 0.30 + i * 0.2 + idx * 0.37) % 1;
+    var yy = y - ph * 26;
+    var xx = x + Math.sin(ph * 4.2 + idx * 1.7) * (0.8 + ph * 3.4);
+    var a = (1 - ph) * 0.22;
+    var sz = ph < 0.3 ? 2 : (ph < 0.66 ? 3 : 4);
+    px(xx - sz / 2, yy, sz, sz, 'rgba(202,198,226,' + a.toFixed(2) + ')');
+  }
+}
+var TAP_FX = [];
+function sceneTap(e){
+  if(!cv) return;
+  var r = cv.getBoundingClientRect();
+  if(!r || !r.width) return;
+  var x = (e.clientX - r.left) * (SW / r.width);
+  var y = (e.clientY - r.top) * (SH / r.height);
+  TAP_FX.push({ x: x, y: y, t: sceneClock() });
+  if(TAP_FX.length > 6) TAP_FX.shift();
+}
+function sceneTapFx(){
+  var now = sceneClock();
+  for(var i = TAP_FX.length - 1; i >= 0; i--){
+    var f = TAP_FX[i];
+    var p = (now - f.t) / 0.90;
+    if(p >= 1){ TAP_FX.splice(i, 1); continue; }
+    if(p < 0) continue;
+    var flash = Math.max(0, 1 - p * 3);
+    if(flash > 0){
+      glow(f.x, f.y, 18, 'rgba(255,222,150,' + (flash * 0.32).toFixed(2) + ')');
+      px(f.x - 2, f.y - 2, 4, 4, 'rgba(255,246,214,' + (flash * 0.95).toFixed(2) + ')');
+    }
+    var rad = 5 + p * 30;
+    var a = (1 - p) * 0.95;
+    for(var k = 0; k < 24; k++){
+      var ang = k / 24 * Math.PI * 2 + p * 1.2;
+      px(f.x + Math.cos(ang) * rad - 1, f.y + Math.sin(ang) * rad * 0.55 - 1, 2, 2, 'rgba(255,226,160,' + a.toFixed(2) + ')');
+      px(f.x + Math.cos(ang) * rad * 0.55, f.y + Math.sin(ang) * rad * 0.55 * 0.55, 1, 1, 'rgba(255,240,196,' + (a * 0.7).toFixed(2) + ')');
+    }
+    for(var s2 = 0; s2 < 7; s2++){
+      var sa = s2 / 7 * Math.PI * 2 + 0.6;
+      var sd = p * 26;
+      px(f.x + Math.cos(sa) * sd, f.y + Math.sin(sa) * sd * 0.7 - p * p * 12, 1, 1, 'rgba(255,238,190,' + (a * 0.75).toFixed(2) + ')');
+    }
+  }
+}
+function drawCart(x, base, dir){
+  var clk = sceneClock();
+  var spin = Math.sin(clk * 3.4 + x * 0.05);
+  px(x - 12, base - 1, 26, 2, 'rgba(0,0,0,.17)');
+  circlePx(x - 6, base - 5, 4, '#3c2a1c');
+  circlePx(x + 6, base - 5, 4, '#3c2a1c');
+  px(x - 7, base - 6 + (spin > 0 ? -1 : 1), 2, 2, '#6b5236');
+  px(x + 5, base - 6 + (spin > 0 ? 1 : -1), 2, 2, '#6b5236');
+  px(x - 9, base - 13, 18, 8, '#7d5330');
+  px(x - 9, base - 13, 18, 1, '#9c6b3f');
+  px(x - 9, base - 6, 18, 1, '#5d3c22');
+  px(x - 7, base - 17, 5, 4, '#a8763c');
+  px(x - 7, base - 17, 5, 1, '#c08f52');
+  px(x - 1, base - 18, 5, 5, '#8a5a2e');
+  px(x + 1, base - 19, 2, 1, '#d9b26a');
+  px(x + 5, base - 16, 4, 3, '#6f8a5a');
+  px(x + 9 * dir, base - 12, 4 * dir, 1, '#6b4a2a');
+  var hx = x + 14 * dir;
+  var bob = Math.abs(Math.sin(clk * 3.4)) > 0.7 ? -1 : 0;
+  px(hx - 2, base - 26 + bob, 5, 4, '#e2b28a');
+  px(hx - 3, base - 22 + bob, 7, 7, '#5b7fa8');
+  px(hx - 2, base - 15 + bob, 2, 5, '#3d3358');
+  px(hx + 1, base - 15 + bob, 2, 5, '#3d3358');
+}
+function sceneCart(){
+  var b = S.buildings || {};
+  var tot = 0;
+  for(var k in b) tot += b[k] || 0;
+  if(tot < 5) return;
+  var t = sceneClock();
+  var cyc = 46;
+  var ph = t % cyc;
+  if(ph > 30) return;
+  var dir = (Math.floor(t / cyc) % 2) ? -1 : 1;
+  var p = ph / 30;
+  var x = dir > 0 ? -34 + p * (SW + 68) : SW + 34 - p * (SW + 68);
+  drawCart(x, PATH_Y + 9, dir);
+}
+function sceneCoinFx(positions){
+  if(!positions || !positions.length) return;
+  var t = sceneClock();
+  var cyc = 3.6;
+  var idx = Math.floor(t / cyc);
+  var p = (t % cyc) / 1.2;
+  if(p >= 1) return;
+  var pos = positions[Math.floor(hash(idx * 2.7 + 5) * positions.length) % positions.length];
+  if(!pos) return;
+  var x = pos.x + pos.w / 2 + (hash(idx * 5.1 + 2) - 0.5) * 10;
+  var y = GY + 7 - 36 - p * 24;
+  var a = Math.sin(p * Math.PI) * 0.92;
+  glow(x, y, 11, 'rgba(255,205,90,' + (a * 0.20).toFixed(2) + ')');
+  px(x - 2, y - 2, 4, 4, 'rgba(255,206,92,' + a.toFixed(2) + ')');
+  px(x - 1, y - 1, 2, 2, 'rgba(255,244,200,' + a.toFixed(2) + ')');
+  px(x - 1, y + 3, 2, 2, 'rgba(255,206,92,' + (a * 0.35).toFixed(2) + ')');
+  px(x + 4 + p * 3, y - 1 - p * 3, 1, 1, 'rgba(255,232,170,' + (a * 0.6).toFixed(2) + ')');
+  px(x - 5 - p * 2, y, 1, 1, 'rgba(255,232,170,' + (a * 0.5).toFixed(2) + ')');
+}
+
 function drawScene(){
   if(!ctx) return;
   frameNo++;
@@ -2190,6 +2503,17 @@ function drawScene(){
     }
   }
 
+  // 金币闪光（经济在流动）
+  sceneCoinFx(positions);
+
+  // 篝火（兵营前守夜的火堆）
+  for(var cb2 = 0; cb2 < positions.length; cb2++){
+    if(positions[cb2].type === 'barracks'){
+      drawCampfire(positions[cb2].x + 41, GY + 15);
+      break;
+    }
+  }
+
   // 石堆
   var rocks = Math.min(b.quarry, 4);
   for(var r = 0; r < rocks; r++) drawRock(438 + (r % 2) * 12, GY + 30 + Math.floor(r / 2) * 8, r);
@@ -2222,11 +2546,17 @@ function drawScene(){
   }
 
   // NPC
-  var npcs = npcList();
+  var npcs = crowdList();
   for(var k = 0; k < npcs.length; k++){
     var st = npcStep(npcs[k], k, npcs.length);
     drawVillager(npcs[k], st.x, PATH_Y + 9, st);
   }
+
+  // 商队小推车（走在人前）
+  sceneCart();
+
+  // 点击涟漪
+  sceneTapFx();
 
   // 暗角
   var vg = ctx.createRadialGradient(SW / 2, SH * 0.52, SH * 0.30, SW / 2, SH * 0.52, SW * 0.72);
@@ -2268,7 +2598,7 @@ function drawSprite(type, x, base, idx){
     px(x + 22, y0 - 16, 5, 8, '#6b6d78');
     px(x + 22, y0 - 16, 5, 2, '#7f8290');
     px(x + 21, y0 - 17, 7, 1, '#8d909d');
-    smoke(x + 24, y0 - 18, idx);
+    smokePlume(x + 24, y0 - 16, idx);
     torch(x - 3, base - 15);
   } else if(type === 'market'){
     var y0m = base - 26;
@@ -2285,6 +2615,14 @@ function drawSprite(type, x, base, idx){
       px(x + m2 + 1, y0m + 8, 2, 2, wv);
     }
     px(x, y0m + 8, 32, 1, 'rgba(0,0,0,.28)');
+    // 灯串
+    px(x + 1, y0m - 9, 30, 1, 'rgba(44,34,58,.65)');
+    for(var ls = 0; ls < 5; ls++){
+      var lx = x + 3 + ls * 6.5;
+      var tw2 = 0.55 + 0.45 * Math.sin(sceneClock() * 2.4 + ls * 1.7 + x * 0.08);
+      px(lx, y0m - 8 + (ls % 2), 1, 2, 'rgba(255,224,152,' + tw2.toFixed(2) + ')');
+      glow(lx + 0.5, y0m - 7 + (ls % 2), 5, 'rgba(255,200,110,' + (tw2 * 0.10).toFixed(2) + ')');
+    }
     // 柜台
     px(x + 2, base - 9, 28, 4, '#8a6238');
     px(x + 2, base - 9, 28, 1, '#a87a48');
@@ -2482,7 +2820,7 @@ function drawTree(x, base, s){
   px(lx + 2, top - 15, 3, 3, '#6cbd62');
   px(lx + 9, top - 11, 3, 3, '#4f9b48');
   px(lx + 5, top - 18, 2, 2, '#74c468');
-  px(x + 3, base - 1, 7, 1, 'rgba(0,0,0,.26)');
+  px(x + 3, base - 1, 7, 1, 'rgba(0,0,0,.15)');
 }
 function drawRock(x, base, seed){
   seed = seed || 0;
@@ -2492,7 +2830,7 @@ function drawRock(x, base, seed){
   px(x + 2, base - 4, 3, 3, '#565e6c');
   px(x + 7, base - 7, 3, 3, '#7b8595');
   px(x + 4, base - 9, 4, 2, '#97a2b3');
-  px(x - 1, base - 1, 15, 1, 'rgba(0,0,0,.26)');
+  px(x - 1, base - 1, 15, 1, 'rgba(0,0,0,.15)');
   if(seed % 2 === 0) px(x + 10, base - 3, 2, 2, '#4e5665');
 }
 function drawBush(x, base, s){
@@ -2506,7 +2844,7 @@ function drawBush(x, base, s){
   px(x - 2, base - 7, 1, 1, '#c8405c');
   px(x + 3, base - 6, 1, 1, '#d9556f');
   px(x - 4, base - 4, 1, 1, 'rgba(200,64,92,.7)');
-  px(x - w / 2, base - 1, w, 1, 'rgba(0,0,0,.24)');
+  px(x - w / 2, base - 1, w, 1, 'rgba(0,0,0,.14)');
 }
 
 /* =========================================================
@@ -2532,9 +2870,11 @@ function migrate(d){
   var gt = (d && d.guard && d.guard.towers) || [];
   st.guard.towers = [0,1,2,3,4,5].map(function(i){ return gt[i] || null; });
   st.merit = (d && typeof d.merit === 'number') ? d.merit : 0;
+  st.armory = Object.assign({ bow:0, eye:0, wall:0 }, (d && d.armory) || {});
   st.exp = Object.assign({ done:{}, slots:1, active:[], train:{ inf:0, arc:0, cav:0, mage:0 }, gen:'', genLv:{} }, (d && d.exp) || {});
   st.exp.train = Object.assign({ inf:0, arc:0, cav:0, mage:0 }, (d && d.exp && d.exp.train) || {});
   st.exp.genLv = Object.assign({}, (d && d.exp && d.exp.genLv) || {});
+  st.exp.star = Object.assign({ inf:0, arc:0, cav:0, mage:0 }, (d && d.exp && d.exp.star) || {});
   st.exp.gen = (d && d.exp && typeof d.exp.gen === 'string') ? d.exp.gen : '';
   st.exp.done = Object.assign({}, (d && d.exp && d.exp.done) || {});
   st.exp.active = (d && d.exp && Array.isArray(d.exp.active)) ? d.exp.active.slice() : [];
@@ -2581,15 +2921,278 @@ function applyOffline(){
 /* =========================================================
    战事：守卫王宫（塔防）
    ========================================================= */
-var GD_W = 480, GD_H = 180, GD_PATH_TOP = 104, GD_PATH_BOT = 122, GD_PATH_MID = 113;
-var GD_SLOTS = [
-  { x:124, y:90 }, { x:214, y:90 }, { x:306, y:90 },
-  { x:124, y:152 }, { x:214, y:152 }, { x:306, y:152 }
-];
+var GD_W = 720, GD_H = 470;
+var GD_PATH = [], GD_PSEG = [], GD_PLEN = 0, GD_SLOTS = [], GD_DECOR = [];
+var GD_COBBLE = [], GD_TORCH = [], GD_FIRE = [], GD_CLIFF = [], GD_SAMP = [];
+var GD_POND = null, GD_FIELD = null, GD_VILLAGE = null;
+var GD_PBASE = 378, GD_LASTY = 372, GD_TOPY = 168;
+
+/* 按可视高度铺满战场：手机屏尽量用满，别在下半屏留大片空白 */
+function gdFit(){
+  var box = document.querySelector('#panel-guard .gd-cv');
+  if(!box) return;
+  var cssW = box.clientWidth || 0;
+  if(!cssW) return;
+  var boxTop = box.getBoundingClientRect().top;
+  var dock = document.querySelector('#panel-guard .gd-dock');
+  var hint = document.querySelector('#panel-guard .gd-hint');
+  var dockH = dock ? dock.offsetHeight : 70;
+  var hintH = hint ? hint.offsetHeight : 24;
+  var avail = window.innerHeight - boxTop - dockH - hintH - 24;
+  var h = Math.round(720 * avail / cssW);
+  if(h < 470) h = 470;
+  if(h > 900) h = 900;
+  GD_H = h;
+  var hud = document.querySelector('#panel-guard .gd-hud');
+  var hudH = hud ? hud.offsetHeight : 60;
+  var tp = Math.round((hudH + 8) * 720 / cssW) + 84;
+  if(tp < 150) tp = 150;
+  if(tp > 300) tp = 300;
+  GD_TOPY = tp;
+  var cvs = document.getElementById('gdCanvas');
+  if(cvs && cvs.height !== h) cvs.height = h;
+  gdLayout();
+}
+/* 按画布高度自适应铺地图：道数、塔位、王宫位置都随高度算 */
+
+/* 折线 → 圆角平滑路径（角上撒四分贝塞尔采样点） */
+function gdSmoothPath(pts, r){
+  var out = [{ x: pts[0][0], y: pts[0][1] }], i, t;
+  for(i = 1; i < pts.length - 1; i++){
+    var ax = pts[i-1][0], ay = pts[i-1][1], bx = pts[i][0], by = pts[i][1], cx = pts[i+1][0], cy = pts[i+1][1];
+    var d1 = Math.sqrt((bx-ax)*(bx-ax) + (by-ay)*(by-ay)) || 1;
+    var d2 = Math.sqrt((cx-bx)*(cx-bx) + (cy-by)*(cy-by)) || 1;
+    var rr = Math.min(r, d1 * 0.46, d2 * 0.46);
+    var p1 = { x: bx - (bx-ax)/d1*rr, y: by - (by-ay)/d1*rr };
+    var p2 = { x: bx + (cx-bx)/d2*rr, y: by + (cy-by)/d2*rr };
+    out.push(p1);
+    for(t = 0.2; t < 1; t += 0.2){
+      var mt = 1 - t;
+      out.push({ x: mt*mt*p1.x + 2*mt*t*bx + t*t*p2.x, y: mt*mt*p1.y + 2*mt*t*by + t*t*p2.y });
+    }
+    out.push(p2);
+  }
+  out.push({ x: pts[pts.length-1][0], y: pts[pts.length-1][1] });
+  return out;
+}
+function gdInEllipse(x, y, p){
+  if(!p) return false;
+  var dx = (x - p.x) / (p.rx + 8), dy = (y - p.y) / (p.ry + 8);
+  return dx * dx + dy * dy < 1;
+}
+/* 按画布高度铺地图：山道层数、塔位、地貌都随高度算 */
+function gdLayout(){
+  var topY = GD_TOPY || 168, bottomPad = 74, i, k;
+  GD_TOPY = topY;
+  var tiers = Math.max(3, Math.min(5, Math.round((GD_H - topY - bottomPad) / 84)));
+  var gap = (GD_H - bottomPad - topY) / tiers;
+  var ys = [];
+  for(i = 0; i <= tiers; i++) ys.push(Math.round(topY + gap * i));
+
+  /* 折返山道：层与层之间斜切下山，不再全是直角 */
+  var pts = [[744, ys[0]]];
+  for(i = 0; i < tiers; i++){
+    var left = (i % 2) === 0;
+    var xe = left ? (200 + Math.round(hash(i * 3.7) * 30)) : (586 - Math.round(hash(i * 5.1) * 28));
+    pts.push([xe, ys[i]]);
+    if(i < tiers - 1){
+      var jx = (left ? 1 : -1) * (78 + Math.round(hash(i * 7.3) * 22));
+      pts.push([xe + jx, ys[i + 1]]);
+    }
+  }
+  pts.push([104, ys[tiers]]);
+
+  GD_PATH = gdSmoothPath(pts, 30);
+  GD_PSEG = []; GD_PLEN = 0;
+  var acc = 0;
+  for(k = 0; k < GD_PATH.length - 1; k++){
+    var a = GD_PATH[k], b = GD_PATH[k + 1];
+    var len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+    if(len < 0.001) continue;
+    GD_PSEG.push({ a: a, b: b, len: len, acc: acc });
+    acc += len;
+  }
+  GD_PLEN = acc;
+  GD_LASTY = ys[tiers - 1];
+  GD_PBASE = ys[tiers];
+
+  /* 石板 + 路边火把位置（一次算好，绘制时不再每帧求） */
+  GD_COBBLE = [];
+  for(var d = 8; d < GD_PLEN - 8; d += 11){
+    var q = gdPosAt(d);
+    if(q) GD_COBBLE.push({ x: q.x, y: q.y, r: hash(d * 0.37) });
+  }
+  GD_TORCH = [];
+  var ti = 0;
+  for(var d2 = 130; d2 < GD_PLEN - 90; d2 += 186){
+    var t1 = gdPosAt(d2), t2 = gdPosAt(d2 + 4);
+    if(!t1 || !t2) continue;
+    var ang = Math.atan2(t2.y - t1.y, t2.x - t1.x);
+    var sg = (ti % 2) ? 1 : -1;
+    GD_TORCH.push({ x: t1.x - Math.sin(ang) * 27 * sg, y: t1.y + Math.cos(ang) * 27 * sg, s: sg });
+    ti++;
+  }
+
+  /* 塔位：按里程均分，左右交错，拐弯处自然成对 */
+  var slots = [], k2, guard = 0;
+  var want = Math.max(11, Math.min(22, Math.round(GD_PLEN / 138)));
+  var stepS = (GD_PLEN - 110) / Math.max(1, want);
+  while(slots.length < want && guard++ < want * 3){
+    var sd = 88 + stepS * guard * 0.5;
+    if(sd > GD_PLEN - 30) break;
+    var pp = gdPosAt(sd), pn = gdPosAt(sd + 6);
+    if(pp && pn){
+      var ang2 = Math.atan2(pn.y - pp.y, pn.x - pp.x);
+      var side = (guard % 2) ? 1 : -1;
+      var sx = Math.round(pp.x - Math.sin(ang2) * 50 * side);
+      var sy = Math.round(pp.y + Math.cos(ang2) * 50 * side);
+      if(sx < 46) sx = 46; if(sx > GD_W - 46) sx = GD_W - 46;
+      if(sy < topY + 26) sy = topY + 26; if(sy > GD_H - 14) sy = GD_H - 14;
+      var ok = !gdNearPath(sx, sy, 34);
+      for(k2 = 0; ok && k2 < slots.length; k2++){
+        if(Math.abs(slots[k2].x - sx) < 66 && Math.abs(slots[k2].y - sy) < 38) ok = false;
+      }
+      if(ok) slots.push({ x: sx, y: sy });
+    }
+  }
+  GD_SLOTS = slots;
+
+  /* 等距采样王道，用来算每个塔位能覆盖多少里程、是否压住两段道 */
+  GD_SAMP = [];
+  for(var d4 = 0; d4 <= GD_PLEN; d4 += 8){
+    var q4 = gdPosAt(d4);
+    if(q4) GD_SAMP.push({ x: q4.x, y: q4.y, d: d4 });
+  }
+  var covR = 178 * (1 + (S && S.armory ? (S.armory.eye || 0) : 0) * 0.03);
+  var maxCov = 1;
+  for(i = 0; i < slots.length; i++){
+    var scx = slots[i].x, scy = slots[i].y - 18, cov = 0;
+    for(var sj = 0; sj < GD_SAMP.length; sj++){
+      var sdx = GD_SAMP[sj].x - scx, sdy = GD_SAMP[sj].y - scy;
+      if(sdx * sdx + sdy * sdy <= covR * covR) cov += 8;
+    }
+    slots[i].cov = cov;
+    slots[i].covP = GD_PLEN > 0 ? cov / GD_PLEN : 0;
+    if(cov > maxCov) maxCov = cov;
+  }
+  for(i = 0; i < slots.length; i++) slots[i].hot = slots[i].covP >= 0.30;
+
+  /* ---- 地貌 ---- */
+  GD_POND = null; GD_CLIFF = []; GD_FIELD = null;
+  var pondTry = [
+    { x: 168, y: topY + 96, rx: 64, ry: 30 },
+    { x: 552, y: GD_H - 108, rx: 60, ry: 26 },
+    { x: 132, y: Math.round((topY + GD_PBASE) / 2), rx: 56, ry: 24 }
+  ];
+  for(i = 0; i < pondTry.length; i++){
+    var pd = pondTry[i];
+    if(pd.y - pd.ry < topY + 18 || pd.y + pd.ry > GD_PBASE - 30) continue;
+    if(gdNearPath(pd.x, pd.y, pd.rx + 26)) continue;
+    GD_POND = pd; break;
+  }
+  var cliffTry = [
+    { x: 612, y: Math.round(topY + (GD_H - topY) * 0.52), w: 96 },
+    { x: 300, y: Math.round(topY + (GD_H - topY) * 0.80), w: 84 },
+    { x: 150, y: Math.round(topY + (GD_H - topY) * 0.42), w: 72 }
+  ];
+  for(i = 0; i < cliffTry.length; i++){
+    var cf = cliffTry[i];
+    if(cf.y < topY + 60 || cf.y > GD_PBASE - 20) continue;
+    if(gdNearPath(cf.x, cf.y, cf.w * 0.5 + 20)) continue;
+    if(gdInEllipse(cf.x, cf.y, GD_POND)) continue;
+    GD_CLIFF.push(cf);
+  }
+  var fieldTry = [
+    { x: 468, y: GD_PBASE - 52, w: 168, h: 62 },
+    { x: 300, y: topY + 64, w: 150, h: 54 },
+    { x: 566, y: Math.round((topY + GD_PBASE) / 2), w: 140, h: 52 }
+  ];
+  for(i = 0; i < fieldTry.length; i++){
+    var fd = fieldTry[i];
+    if(fd.y - fd.h / 2 < topY + 20 || fd.y + fd.h / 2 > GD_PBASE - 12) continue;
+    var bad = false, sxs = [fd.x - fd.w/2, fd.x, fd.x + fd.w/2], sys = [fd.y - fd.h/2, fd.y, fd.y + fd.h/2];
+    for(k = 0; k < 3; k++){ if(gdNearPath(sxs[k], sys[0], 26) || gdNearPath(sxs[k], sys[2], 26)) bad = true; }
+    if(bad) continue;
+    if(gdInEllipse(fd.x, fd.y, GD_POND)) continue;
+    var hitC = false;
+    for(k = 0; k < GD_CLIFF.length; k++){ if(Math.abs(GD_CLIFF[k].x - fd.x) < (fd.w + GD_CLIFF[k].w) / 2 && Math.abs(GD_CLIFF[k].y - fd.y) < 48) hitC = true; }
+    if(hitC) continue;
+    GD_FIELD = fd; break;
+  }
+
+  /* 村庄：王宫西侧的一小簇人家，给画面一个暖色焦点 */
+  GD_VILLAGE = { x: 196, y: GD_PBASE - 46, w: 132, h: 60 };
+
+  /* 树 / 石头 / 灌木 / 萤火：避开路面与塔位 */
+  GD_DECOR = [];
+  var tries = 0;
+  while(GD_DECOR.length < 78 && tries++ < 1400){
+    var dx = 18 + Math.floor(hash(tries * 2.37) * (GD_W - 36));
+    var dy = topY + 24 + Math.floor(hash(tries * 6.91) * (GD_H - topY - 40));
+    if(gdNearPath(dx, dy, 42)) continue;
+    if(gdInEllipse(dx, dy, GD_POND)) continue;
+    if(GD_FIELD && Math.abs(dx - GD_FIELD.x) < GD_FIELD.w / 2 + 14 && Math.abs(dy - GD_FIELD.y) < GD_FIELD.h / 2 + 12) continue;
+    var nearC = false;
+    for(k = 0; k < GD_CLIFF.length; k++){
+      if(Math.abs(dx - GD_CLIFF[k].x) < GD_CLIFF[k].w / 2 + 12 && Math.abs(dy - GD_CLIFF[k].y) < 26) nearC = true;
+    }
+    if(nearC) continue;
+    if(dx < 96 && dy > GD_PBASE - 86) continue;
+    if(GD_VILLAGE && Math.abs(dx - GD_VILLAGE.x) < GD_VILLAGE.w / 2 + 16 && Math.abs(dy - GD_VILLAGE.y) < GD_VILLAGE.h / 2 + 14) continue;
+    var nearS = false;
+    for(k = 0; k < GD_SLOTS.length; k++){
+      if(Math.abs(GD_SLOTS[k].x - dx) < 34 && Math.abs(GD_SLOTS[k].y - dy) < 26) nearS = true;
+    }
+    if(nearS) continue;
+    var dsc = 0.88 + hash(tries * 9.13) * 0.66;
+    if(tries % 13 === 0) dsc *= 1.55;
+    GD_DECOR.push({ x: dx, y: dy, k: tries % 6, s: dsc });
+  }
+  GD_FIRE = [];
+  for(i = 0; i < 14; i++){
+    var fx = 40 + hash(i * 4.7) * (GD_W - 80), fy = topY + 40 + hash(i * 8.3) * (GD_H - topY - 80);
+    if(gdNearPath(fx, fy, 30)) continue;
+    GD_FIRE.push({ x: fx, y: fy, p: hash(i * 2.9) * 6.28, r: 8 + hash(i * 5.5) * 12 });
+  }
+}
+
+/* 按里程取王道上的一点（敌人前进用） */
+function gdPosAt(d){
+  var n = GD_PSEG.length, k;
+  if(!n) return { x: GD_PATH[0].x, y: GD_PATH[0].y };
+  if(d <= 0) return { x: GD_PATH[0].x, y: GD_PATH[0].y };
+  for(k = 0; k < n; k++){
+    var sg = GD_PSEG[k];
+    if(d <= sg.acc + sg.len || k === n - 1){
+      var t = sg.len > 0 ? (d - sg.acc) / sg.len : 0;
+      if(t > 1) t = 1;
+      return { x: sg.a.x + (sg.b.x - sg.a.x) * t, y: sg.a.y + (sg.b.y - sg.a.y) * t };
+    }
+  }
+  var last = GD_PATH[GD_PATH.length - 1];
+  return { x: last.x, y: last.y };
+}
+/* 点到王道的最近距离是否小于 r（摆装饰时避开路面） */
+function gdNearPath(x, y, r){
+  var n = GD_PATH.length - 1, k, best = 1e9;
+  for(k = 0; k < n; k++){
+    var a = GD_PATH[k], b = GD_PATH[k + 1];
+    var vx = b.x - a.x, vy = b.y - a.y;
+    var wx = x - a.x, wy = y - a.y;
+    var L2 = vx * vx + vy * vy;
+    var t = L2 > 0 ? (wx * vx + wy * vy) / L2 : 0;
+    if(t < 0) t = 0; else if(t > 1) t = 1;
+    var dx = wx - vx * t, dy = wy - vy * t;
+    var d2 = dx * dx + dy * dy;
+    if(d2 < best) best = d2;
+  }
+  return best < r * r;
+}
+gdLayout();
 var GD_TOWERS = [
-  { id:'arrow', name:'箭塔',   mark:'箭', res:'gold',  base:60, dmg:8,  rate:0.55, range:108, desc:'单体速射，最便宜' },
-  { id:'cat',   name:'投石台', mark:'石', res:'stone', base:90, dmg:18, rate:1.50, range:130, splash:40, desc:'范围溅射，清群' },
-  { id:'frost', name:'霜塔',   mark:'霜', res:'wood',  base:70, dmg:3,  rate:0.90, range:124, slow:0.30, desc:'减速敌群，伤害低' }
+  { id:'arrow', name:'箭塔',   mark:'箭', res:'gold',  base:60, dmg:8,  rate:0.55, range:150, desc:'单体速射，最便宜' },
+  { id:'cat',   name:'投石台', mark:'石', res:'stone', base:90, dmg:18, rate:1.50, range:178, splash:52, desc:'范围溅射，清群' },
+  { id:'frost', name:'霜塔',   mark:'霜', res:'wood',  base:70, dmg:3,  rate:0.90, range:162, slow:0.30, desc:'减速敌群，伤害低' }
 ];
 var GD_RES = { gold:'金币', wood:'木材', stone:'石料', crown:'王冠' };
 var GD_FOES = {
@@ -2607,21 +3210,36 @@ var gdCv = document.getElementById('gdCanvas');
 var gdCtx = gdCv ? gdCv.getContext('2d') : null;
 if(gdCtx) gdCtx.imageSmoothingEnabled = false;
 
-var gdEnemies = [], gdShots = [], gdSpawnLeft = 0, gdSpawnT = 0, gdSel = -1;
+var gdEnemies = [], gdShots = [], gdSpawnLeft = 0, gdSpawnT = 0, gdSel = -1, gdDelArm = -1;
 var gdB = { wave:0, hp:0, maxHp:0, run:false, autoT:0, kills:0, combo:0, leaked:false, spawned:0, skillCd:{} };
 var gdOpen = false;
 
 /* --- 解锁与定价 --- */
-function warUnlocked(){
-  return (S.buildings.barracks || 0) >= 100 && (S.buildings.palace || 0) >= 100;
+var GUARD_NEED = { barracks: 10 };
+var EXP_NEED   = { barracks: 25, palace: 3 };
+function guardUnlocked(){ return (S.buildings.barracks || 0) >= GUARD_NEED.barracks; }
+function expUnlocked(){
+  return (S.buildings.barracks || 0) >= EXP_NEED.barracks
+      && (S.buildings.palace || 0) >= EXP_NEED.palace;
+}
+function warUnlocked(){ return guardUnlocked() || expUnlocked(); }
+function warLocked(name){ return name === 'exp' ? !expUnlocked() : !guardUnlocked(); }
+function warLockText(name){
+  if(name === 'exp'){
+    if(expUnlocked()) return '';
+    return '需兵营 ' + EXP_NEED.barracks + ' 座、王宫 ' + EXP_NEED.palace +
+           ' 座（当前 ' + (S.buildings.barracks || 0) + ' / ' + (S.buildings.palace || 0) + '）';
+  }
+  if(guardUnlocked()) return '';
+  return '需兵营 ' + GUARD_NEED.barracks + ' 座（当前 ' + (S.buildings.barracks || 0) + '）';
 }
 function syncWarLock(){
-  var ok = warUnlocked();
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
     var n = t.getAttribute('data-tab');
     if(n === 'guard' || n === 'exp'){
+      var ok = n === 'exp' ? expUnlocked() : guardUnlocked();
       t.classList.toggle('locked', !ok);
-      t.title = ok ? '' : '需兵营 100 级、王宫 100 级（当前 ' + (S.buildings.barracks || 0) + ' / ' + (S.buildings.palace || 0) + '）';
+      t.title = ok ? '' : warLockText(n);
     }
   });
 }
@@ -2631,11 +3249,11 @@ function resRate(res){
   if(res === 'wood') return p.wood;
   return p.stone;
 }
-/* 按当前产量定价：secs 秒的产量，保底 base*800 */
+/* 按当前产量定价：secs 秒的产量，保底 base*100（刚解锁时也买得起第一座） */
 function warPrice(res, base, secs){
   if(res === 'crown') return base;
   var v = resRate(res) * secs;
-  var floorV = base * 800;
+  var floorV = base * 100;
   if(!(v > 0)) v = floorV;
   if(v < floorV) v = floorV;
   var step = Math.max(1, Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 3));
@@ -2654,10 +3272,11 @@ function resPay(res, v){
   else S.crowns -= v;
 }
 function gdState(){
-  if(!S.guard) S.guard = { best:0, towers:[null,null,null,null,null,null], auto:false };
-  if(!S.guard.towers || S.guard.towers.length !== 6){
-    var arr = [null,null,null,null,null,null];
-    for(var i = 0; i < 6; i++) arr[i] = (S.guard.towers && S.guard.towers[i]) || null;
+  var n = GD_SLOTS.length, i;
+  if(!S.guard) S.guard = { best:0, towers:[], auto:false };
+  if(!S.guard.towers || S.guard.towers.length !== n){
+    var arr = [];
+    for(i = 0; i < n; i++) arr[i] = (S.guard.towers && S.guard.towers[i]) || null;
     S.guard.towers = arr;
   }
   return S.guard;
@@ -2670,25 +3289,62 @@ function gdSkill(id){
   for(var i = 0; i < GD_SKILLS.length; i++){ if(GD_SKILLS[i].id === id) return GD_SKILLS[i]; }
   return GD_SKILLS[0];
 }
+/* 军械库：用远征战功换来的守卫永久加成（远征 → 守卫的回路） */
+var MIL_MAX = 5, MIL_COST = [10, 18, 28, 42, 60];
+var MIL_ITEMS = [
+  { id:'bow',  name:'弩臂淬钢', mark:'弩', desc:'守军所有塔伤害', pct:5,  per:0.05 },
+  { id:'eye',  name:'瞭望高台', mark:'望', desc:'守军所有塔射程', pct:3,  per:0.03 },
+  { id:'wall', name:'城墙加固', mark:'墙', desc:'王宫耐久上限',   flat:20 }
+];
+function milState(){ if(!S.armory) S.armory = { bow:0, eye:0, wall:0 }; return S.armory; }
+function milLv(id){ return milState()[id] || 0; }
+function milCost(id){ var lv = milLv(id); return lv >= MIL_MAX ? 0 : MIL_COST[lv]; }
+function milUp(id){
+  var lv = milLv(id), c = milCost(id);
+  if(!c){ toast('这件军械已经满级'); return; }
+  if((S.merit || 0) < c){ toast('战功不足，升级需要 ' + c + ' 战功'); return; }
+  S.merit -= c;
+  milState()[id] = lv + 1;
+  for(var i = 0; i < MIL_ITEMS.length; i++){
+    if(MIL_ITEMS[i].id === id) toast(MIL_ITEMS[i].name + ' Lv.' + (lv + 1));
+  }
+  blip(680, 0.08, 0.05);
+  try{ expUpdateUI(); }catch(e){}
+  try{ gdUpdateUI(); }catch(e){}
+  updateUI();
+  saveGame();
+}
+/* 守卫最高波数反过来喂远征：每波 +0.5% 战力，封顶 +50% */
+function guardPowerBonus(){
+  var best = 0;
+  try{ best = gdState().best || 0; }catch(e){}
+  return Math.min(0.5, best * 0.005);
+}
 function gdMaxHp(){
-  return Math.round(100 * (1 + kingLv('virtue') * 0.02 + (S.buildings.palace || 0) * 0.25) + 20);
+  return Math.round(100 * (1 + kingLv('virtue') * 0.02 + (S.buildings.palace || 0) * 0.25) + 20 + milLv('wall') * 20);
 }
 function gdMult(){
   return (1 + kingLv('might') * 0.02)
        * (1 + (S.buildings.barracks || 0) * 0.01)
        * (1 + (S.buildings.academy || 0) * 0.01)
-       * (1 + tLv('armory') * 0.03);
+       * (1 + tLv('armory') * 0.03)
+       * (1 + milLv('bow') * 0.05);
+}
+/* 射程随等级小幅成长，升级有"看得见的覆盖变大" */
+function gdRange(def, lv){
+  var k = 1 + 0.04 * Math.max(0, (lv || 1) - 1);
+  return def.range * k * (1 + milLv('eye') * 0.03);
 }
 function gdBaseCost(typeId){
   var def = gdDef(typeId);
-  return warPrice(def.res, def.base, def.base / 6);
+  return warPrice(def.res, Math.round(def.base * 0.7), def.base / 9);
 }
 function gdCost(i, typeId){
   var g = gdState();
   var t = g.towers[i];
   var def = gdDef(t ? t.type : typeId);
   var lv = t ? t.lv : 0;
-  return Math.ceil(gdBaseCost(def.id) * Math.pow(1.32, lv));
+  return Math.ceil(gdBaseCost(def.id) * Math.pow(1.24, lv));
 }
 function gdReset(){
   gdB.maxHp = gdMaxHp();
@@ -2709,6 +3365,19 @@ function gdPickFoe(wave, n){
   if(wave >= 8 && n % 4 === 2) return 'armor';
   return 'grunt';
 }
+/* 下一波阵容预告：让玩家能针对性地造塔 */
+function gdWavePreview(w){
+  if(w < 1) w = 1;
+  var cnt = 5 + Math.floor(w * 1.1), i;
+  var c = { grunt:0, armor:0, ram:0, boss:0 };
+  for(i = 0; i < cnt; i++) c[gdPickFoe(w, i)]++;
+  var parts = [];
+  if(c.boss) parts.push('督军×' + c.boss);
+  if(c.ram) parts.push('攻城槌×' + c.ram);
+  if(c.armor) parts.push('重甲×' + c.armor);
+  if(c.grunt) parts.push('掠夺×' + c.grunt);
+  return parts.join(' ');
+}
 function gdStartWave(){
   if(gdB.maxHp <= 0) gdReset();
   if(gdB.hp <= 0) gdReset();
@@ -2717,8 +3386,9 @@ function gdStartWave(){
   gdB.run = true;
   gdB.leaked = false;
   gdB.spawned = 0;
-  gdSpawnLeft = 4 + Math.floor(gdB.wave * 0.85);
+  gdSpawnLeft = 5 + Math.floor(gdB.wave * 1.1);
   gdSpawnT = 0.25;
+  if(gdB.wave % 10 === 0) toast('第 ' + gdB.wave + ' 波 · 敌方督军来袭，准备好箭雨');
   blip(392, 0.07, 0.05);
 }
 function gdWaveClear(){
@@ -2726,22 +3396,39 @@ function gdWaveClear(){
   if(gdB.leaked) gdB.combo = 0; else gdB.combo++;
   var comboMul = 1 + Math.min(1.2, Math.max(0, gdB.combo - 1) * 0.08);
   var sec = (8 + gdB.wave * 1.2) * comboMul;
-  addGold(p.gold * sec);
-  addWood(p.wood * sec * 0.5);
-  addStone(p.stone * sec * 0.5);
+  var gotGold = p.gold * sec, gotWood = p.wood * sec * 0.5, gotStone = p.stone * sec * 0.5;
+  addGold(gotGold);
+  addWood(gotWood);
+  addStone(gotStone);
   var merit = 1 + Math.floor(gdB.wave / 10);
   S.merit = (S.merit || 0) + merit;
   var prevTier = Math.floor(g.best / 10), nowTier = Math.floor(gdB.wave / 10);
+  var gotCrown = 0;
   if(nowTier > prevTier){
-    var c = nowTier - prevTier;
-    S.crowns += c;
-    S.totalCrowns += c;
-    toast('第 ' + gdB.wave + ' 波守住 · 王冠 +' + c + ' · 战功 +' + merit);
+    gotCrown = nowTier - prevTier;
+    S.crowns += gotCrown;
+    S.totalCrowns += gotCrown;
+    toast('第 ' + gdB.wave + ' 波守住 · 王冠 +' + gotCrown + ' · 战功 +' + merit);
   }
+  gdShowLoot(gdB.wave, gotGold, gotWood, gotStone, merit, gotCrown, comboMul);
   if(gdB.wave > g.best) g.best = gdB.wave;
   gdB.autoT = 1.4;
   blip(660, 0.1, 0.06);
   saveGame();
+}
+function gdShowLoot(wave, gold, wood, stone, merit, crown, comboMul){
+  var el = document.getElementById('gd-loot');
+  if(!el) return;
+  el.innerHTML = '第 <b>' + wave + '</b> 波守住 · 金币 <b>+' + fmt(gold) + '</b> · 木材 +' + fmt(wood) +
+    ' · 石料 +' + fmt(stone) + ' · 战功 +' + merit +
+    (crown ? ' · <span class="crown">王冠 +' + crown + '</span>' : '') +
+    (comboMul > 1.001 ? ' · 无伤连击 ×' + comboMul.toFixed(2) : '');
+  el.classList.add('on');
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  clearTimeout(gdLootTimer);
+  gdLootTimer = setTimeout(function(){ el.classList.remove('on'); }, 4800);
 }
 function gdFail(){
   gdB.run = false;
@@ -2752,6 +3439,14 @@ function gdFail(){
   gdB.hp = gdB.maxHp = gdMaxHp();
   gdB.autoT = 2.5;
   gdB.combo = 0;
+  var lp = document.getElementById('gd-loot');
+  if(lp){
+    lp.innerHTML = '第 <b>' + (gdB.wave + 1) + '</b> 波失守 · 这一波没有收获，波次回退 1 波';
+    lp.classList.add('on');
+    lp.classList.remove('bump'); void lp.offsetWidth; lp.classList.add('bump');
+    clearTimeout(gdLootTimer);
+    gdLootTimer = setTimeout(function(){ lp.classList.remove('on'); }, 4800);
+  }
   toast('王宫失守 · 波次回退 1 波，塔位与最高波次保留');
   blip(140, 0.22, 0.07);
 }
@@ -2762,7 +3457,7 @@ function gdBuild(i, typeId){
   var c = gdCost(i, typeId);
   if(resGet(def.res) < c){ toast(GD_RES[def.res] + '不足'); return; }
   resPay(def.res, c);
-  g.towers[i] = { type:def.id, lv:1, cd:0 };
+  g.towers[i] = { type:def.id, lv:1, cd:0, inv:c };
   gdSel = i;
   blip(520, 0.06, 0.05);
   gdRenderBuild();
@@ -2777,9 +3472,39 @@ function gdUpgrade(i){
   if(resGet(def.res) < c){ toast(GD_RES[def.res] + '不足'); return; }
   resPay(def.res, c);
   t.lv++;
+  t.inv = (t.inv || 0) + c;
   blip(620, 0.06, 0.05);
   gdRenderBuild();
   updateUI();
+}
+function resAdd(res, v){
+  if(res === 'gold') S.gold += v;
+  else if(res === 'wood') S.wood += v;
+  else if(res === 'stone') S.stone += v;
+  else S.crowns += v;
+}
+function gdInvested(i){
+  var g = gdState(), t = g.towers[i];
+  if(!t) return 0;
+  if(typeof t.inv === 'number') return t.inv;
+  var base = gdBaseCost(t.type), s = 0;
+  for(var k = 0; k < t.lv; k++) s += base * Math.pow(1.32, k);
+  return Math.ceil(s);
+}
+function gdRefund(i){ return Math.floor(gdInvested(i) * 0.5); }
+function gdDemolish(i){
+  var g = gdState(), t = g.towers[i];
+  if(!t) return;
+  var def = gdDef(t.type);
+  var back = gdRefund(i);
+  g.towers[i] = null;
+  gdDelArm = -1;
+  resAdd(def.res, back);
+  blip(180, 0.12, 0.05);
+  toast('拆除' + def.name + ' Lv.' + t.lv + ' · 返还 ' + GD_RES[def.res] + ' ' + fmt(back));
+  gdRenderBuild();
+  updateUI();
+  if(gdOpen) gdDraw();
 }
 function gdCast(id){
   var s = gdSkill(id);
@@ -2821,6 +3546,11 @@ function guardTick(dt){
   }
   if(gdB.hp <= 0) gdReset();
   if(!gdOpen && !g.auto) return;
+  if(gdOpen && gdSel >= 0){
+    /* 面板开着时按 0.35 秒刷新一次买得起/买不起 */
+    gdBuildUiT -= dt;
+    if(gdBuildUiT <= 0){ gdBuildUiT = 0.35; gdRenderBuild(); }
+  }
 
   var p = production();
   if(gdB.run){
@@ -2832,13 +3562,16 @@ function guardTick(dt){
         var kind = gdPickFoe(gdB.wave, gdB.spawned);
         gdB.spawned++;
         var F = GD_FOES[kind];
-        var baseHp = 9 * Math.pow(1.215, gdB.wave - 1);
-        var hp = baseHp * F.hp;
+        var baseHp = 9 * Math.pow(1.235, gdB.wave - 1);
+        var hpK = 1 + 0.05 * (GD_SLOTS.length - 15);
+        if(hpK < 0.8) hpK = 0.8;
+        if(hpK > 1.3) hpK = 1.3;
+        var hp = baseHp * F.hp * hpK;
         var slotN = gdB.spawned % 3;
         gdEnemies.push({
-          x: GD_W - 6 + slotN * 7, y: GD_PATH_MID - 3,
+          d: 0, x: GD_PATH[0].x, y: GD_PATH[0].y,
           v: slotN, kind: kind, fm: F.rw, dmg: F.dmg, big: F.big || 0,
-          hp: hp, max: hp, sp: (22 + Math.min(18, gdB.wave * 0.4)) * F.sp,
+          hp: hp, max: hp, sp: (62 + Math.min(56, gdB.wave * 1.3)) * F.sp * (GD_PLEN / 1670),
           slow: 0, slowT: 0, hit: 0
         });
       }
@@ -2853,8 +3586,10 @@ function guardTick(dt){
     var e = gdEnemies[i];
     if(e.slowT > 0){ e.slowT -= dt; if(e.slowT <= 0) e.slow = 0; }
     if(e.hit > 0) e.hit -= dt;
-    e.x -= e.sp * (1 - e.slow) * dt;
-    if(e.x <= 62){
+    e.d += e.sp * (1 - e.slow) * dt;
+    var ep = gdPosAt(e.d);
+    e.x = ep.x; e.y = ep.y;
+    if(e.d >= GD_PLEN - 4){
       gdEnemies.splice(i, 1);
       gdB.hp -= e.dmg;
       gdB.leaked = true;
@@ -2866,7 +3601,7 @@ function guardTick(dt){
 
   // 塔开火
   var mult = gdMult();
-  for(var s2 = 0; s2 < 6; s2++){
+  for(var s2 = 0; s2 < GD_SLOTS.length; s2++){
     var t = g.towers[s2];
     if(!t) continue;
     var def = gdDef(t.type);
@@ -2877,8 +3612,9 @@ function guardTick(dt){
     for(var k = 0; k < gdEnemies.length; k++){
       var en = gdEnemies[k];
       var dx = en.x - mx, dy = en.y - my;
-      if(dx * dx + dy * dy <= def.range * def.range){
-        if(!tgt || en.x < tgt.x) tgt = en;
+      var rng = gdRange(def, t.lv);
+      if(dx * dx + dy * dy <= rng * rng){
+        if(!tgt || en.d > tgt.d) tgt = en;
       }
     }
     if(!tgt) continue;
@@ -2888,7 +3624,8 @@ function guardTick(dt){
     if(def.splash){
       for(var q = 0; q < gdEnemies.length; q++){
         var e2 = gdEnemies[q];
-        if(Math.abs(e2.x - tgt.x) <= def.splash){ e2.hp -= dmg; e2.hit = 0.12; }
+        var sdx = e2.x - tgt.x, sdy = e2.y - tgt.y;
+        if(sdx * sdx + sdy * sdy <= def.splash * def.splash){ e2.hp -= dmg; e2.hit = 0.12; }
       }
     } else if(def.slow){
       tgt.hp -= dmg;
@@ -2923,38 +3660,114 @@ function guardTick(dt){
     gdWaveClear();
   }
 }
+function gdDelTap(){
+  var sel = gdSel;
+  if(sel < 0) return;
+  if(gdDelArm === sel){ gdDemolish(sel); return; }
+  gdDelArm = sel;
+  gdRenderBuild();
+  setTimeout(function(){
+    if(gdDelArm === sel){ gdDelArm = -1; gdRenderBuild(); }
+  }, 4000);
+}
+function gdCoverAt(i, range){
+  var sl = GD_SLOTS[i];
+  if(!sl) return 0;
+  var cov = 0;
+  for(var k = 0; k < GD_SAMP.length; k++){
+    var dx = GD_SAMP[k].x - sl.x, dy = GD_SAMP[k].y - (sl.y - 18);
+    if(dx * dx + dy * dy <= range * range) cov += 8;
+  }
+  return GD_PLEN > 0 ? cov / GD_PLEN : 0;
+}
+
 function gdRenderBuild(){
+  var nt = document.getElementById('gd-note-t');
+  if(nt && !nt.__bound){
+    nt.__bound = 1;
+    nt.addEventListener('click', function(){
+      var box2 = document.getElementById('gd-note');
+      if(!box2) return;
+      var open = box2.classList.toggle('open');
+      nt.innerHTML = '玩法说明 <i>' + (open ? '▴' : '▾') + '</i>';
+      try{ gdFit(); }catch(e){}
+    });
+  }
   var box = document.getElementById('gd-build');
+  var hint = document.getElementById('gd-hint');
   if(!box) return;
-  var g = gdState();
+  var g = gdState(), n = GD_SLOTS.length, k, built = 0;
+  for(k = 0; k < n; k++) if(g.towers[k]) built++;
   if(gdSel < 0){
-    box.innerHTML = '<div class="gd-tip">点战场上的塔位来建造或升级 · 共 6 个塔位</div>';
+    box.classList.remove('show');
     return;
   }
-  var t = g.towers[gdSel];
+  var sl = GD_SLOTS[gdSel], t = g.towers[gdSel];
+  if(sl.x > GD_W * 0.58){
+    box.style.left = ((sl.x - 30) / GD_W * 100) + '%';
+    box.style.transform = 'translate(-100%,-50%)';
+  } else {
+    box.style.left = ((sl.x + 30) / GD_W * 100) + '%';
+    box.style.transform = 'translate(0,-50%)';
+  }
+  box.style.top = Math.min(92, Math.max(8, sl.y / GD_H * 100)) + '%';
+  if(hint) hint.textContent = '已建 ' + built + ' / ' + n + ' 座 · 该塔位覆盖 ' + Math.round((sl.covP || 0) * 100) + '% 王道' + (sl.hot ? '（优质）' : '');
+  var covLine = '<div class="gd-tip" style="color:#ffe08a">射程覆盖 ' + Math.round((sl.covP || 0) * 100) + '% 的王道' +
+    (sl.hot ? ' · 优质塔位 · 覆盖三成以上' : '') + '</div>';
   if(!t){
-    box.innerHTML = GD_TOWERS.map(function(d){
+    box.innerHTML = covLine + GD_TOWERS.map(function(d){
       var c = gdCost(gdSel, d.id);
       var ok = resGet(d.res) >= c;
-      return '<button type="button" data-gdbuild="' + d.id + '"' + (ok ? ' class="can"' : '') + '>建造' + d.name +
-        '<span class="cn">' + GD_RES[d.res] + ' ' + fmt(c) + '</span></button>';
+      return '<button type="button" data-gdbuild="' + d.id + '"' + (ok ? ' class="can"' : '') + '>' +
+        '建造' + d.name + '<span class="cn">' + GD_RES[d.res] + ' ' + fmt(c) + '</span></button>';
     }).join('');
   } else {
     var def = gdDef(t.type);
     var cost = gdCost(gdSel, t.type);
     var ok2 = resGet(def.res) >= cost;
-    box.innerHTML = '<button type="button" data-gdup="1"' + (ok2 ? ' class="can"' : '') + '>' +
-      def.name + ' Lv.' + t.lv + ' → ' + (t.lv + 1) + '<span class="cn">' + GD_RES[def.res] + ' ' + fmt(cost) + '</span></button>' +
-      '<div class="gd-tip">' + def.desc + ' · 单次伤害 ' + fmt(def.dmg * t.lv) + ' · 合计 +' + Math.round((gdMult() - 1) * 100) + '% 加成</div>';
+    var back = gdRefund(gdSel);
+    var armed = (gdDelArm === gdSel);
+    box.innerHTML =
+      '<button type="button" data-gdup="1"' + (ok2 ? ' class="can"' : '') + '>' +
+        '升级 Lv.' + t.lv + ' → ' + (t.lv + 1) + '<span class="cn">' + GD_RES[def.res] + ' ' + fmt(cost) + '</span></button>' +
+      '<button type="button" class="del' + (armed ? ' armed' : '') + '" data-gddel="1">' +
+        (armed ? '再点确认拆除' : '拆除塔') + '<span class="cn">返还 ' + fmt(back) + '</span></button>' +
+      '<div class="gd-tip" style="color:#ffe08a">' + def.name + ' Lv.' + t.lv + ' · 单发 ' + fmt(def.dmg * t.lv) + '→' + fmt(def.dmg * (t.lv + 1)) + '</div>' +
+      '<div class="gd-tip">射程 ' + Math.round(gdRange(def, t.lv)) + '→' + Math.round(gdRange(def, t.lv + 1)) +
+        ' · 覆盖 ' + (gdCoverAt(gdSel, gdRange(def, t.lv)) * 100).toFixed(1) + '→' +
+        (gdCoverAt(gdSel, gdRange(def, t.lv + 1)) * 100).toFixed(1) + '%</div>' +
+      '<div class="gd-tip" style="opacity:.72">全局加成 +' + Math.round((gdMult() - 1) * 100) + '%' + (sl.hot ? ' · 优质塔位' : '') + '</div>';
   }
+  box.classList.add('show');
 }
+
 function gdUpdateUI(){
   var g = gdState();
   var el;
+  var hintEl = document.getElementById('gd-hint');
+  if(hintEl && gdSel < 0){
+    var bn = GD_SLOTS.length, bt = 0;
+    for(var bi = 0; bi < bn; bi++) if(g.towers[bi]) bt++;
+    if(gdB.run){
+      var total = 5 + Math.floor(gdB.wave * 1.1);
+      var killed = Math.max(0, gdB.spawned - gdEnemies.length);
+      if(killed > total) killed = total;
+      var cm = 1 + Math.min(1.2, Math.max(0, gdB.combo - 1) * 0.08);
+      hintEl.textContent = '第 ' + gdB.wave + ' 波 · 已清 ' + killed + '/' + total + ' · 场上 ' + gdEnemies.length + ' 只 · 连击 ×' + cm.toFixed(2);
+    } else {
+      hintEl.textContent = '下一波 · ' + gdWavePreview(gdB.wave + 1) + ' ｜ 已建 ' + bt + '/' + bn + ' · 金边 = 射程压三成以上';
+    }
+  }
   if((el = document.getElementById('gd-best'))) el.textContent = g.best;
   if((el = document.getElementById('gd-hpv'))) el.textContent = Math.max(0, Math.round(gdB.hp)) + ' / ' + gdB.maxHp;
   if((el = document.getElementById('gd-wave'))) el.textContent = gdB.wave;
   if((el = document.getElementById('gd-combo'))) el.textContent = gdB.combo;
+  var fill = document.getElementById('gd-hpfill');
+  if(fill){
+    var hr = gdB.maxHp > 0 ? Math.max(0, gdB.hp) / gdB.maxHp : 0;
+    fill.style.width = Math.round(hr * 100) + '%';
+    fill.style.background = hr > 0.5 ? '#7be08a' : (hr > 0.22 ? '#e8d06a' : '#e8756a');
+  }
   var b = document.getElementById('gd-start');
   if(b){
     b.textContent = gdB.run ? '战斗中…' : (gdB.wave === 0 ? '开 战' : '下 一 波');
@@ -2962,7 +3775,7 @@ function gdUpdateUI(){
   }
   var a = document.getElementById('gd-auto');
   if(a){
-    a.textContent = '自动开波 · ' + (g.auto ? '开' : '关');
+    a.textContent = '自动 · ' + (g.auto ? '开' : '关');
     a.classList.toggle('on', !!g.auto);
   }
   GD_SKILLS.forEach(function(s){
@@ -2981,16 +3794,16 @@ function gdClick(ev){
   var x = (ev.clientX - rect.left) / rect.width * GD_W;
   var y = (ev.clientY - rect.top) / rect.height * GD_H;
   var best = -1, bd = 1e9;
-  for(var i = 0; i < 6; i++){
-    var dx = x - GD_SLOTS[i].x, dy = y - (GD_SLOTS[i].y - 8);
+  for(var i = 0; i < GD_SLOTS.length; i++){
+    var dx = x - GD_SLOTS[i].x, dy = y - (GD_SLOTS[i].y - 12);
     var d = Math.sqrt(dx * dx + dy * dy);
-    if(d < 30 && d < bd){ bd = d; best = i; }
+    if(d < 48 && d < bd){ bd = d; best = i; }
   }
   gdSel = best;
   gdRenderBuild();
   gdDraw();
 }
-var gdClock = 0;
+var gdClock = 0, gdLootTimer = 0, gdBuildUiT = 0;
 function gdPx(g, c, x, y, w, h){ g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
 
 function gdPalace(g, x, base){
@@ -3057,6 +3870,29 @@ function gdPalace(g, x, base){
   gdPx(g, '#8d3f45', x + 12, base - 12, 8, 10);
   gdPx(g, '#c25a52', x + 13, base - 11, 6, 7);
   gdPx(g, '#ffcf5c', x + 15, base - 9, 2, 3);
+}
+var GD_DIG = [7, 5, 5, 5, 7,  2, 6, 2, 2, 7,  7, 1, 7, 4, 7,  7, 1, 7, 1, 7,  5, 5, 7, 1, 1,
+              7, 4, 7, 1, 7,  7, 4, 7, 5, 7,  7, 1, 2, 2, 2,  7, 5, 7, 5, 7,  7, 5, 7, 1, 7];
+/* 等级牌：塔台正下方的小金数字，不压塔身 */
+function gdLvBadge(g, x, base, lv){
+  var txt = String(lv), n = txt.length, i, j, r;
+  var dw = 6, gap = 2;
+  var w = n * dw + (n - 1) * gap + 5, h = 12;
+  var bx = Math.round(x - w / 2), by = Math.round(base + 3);
+  g.fillStyle = 'rgba(6,4,12,.86)';
+  g.fillRect(bx, by, w, h);
+  g.fillStyle = lv >= 7 ? 'rgba(255,240,180,.9)' : 'rgba(255,207,92,.72)';
+  g.fillRect(bx, by, w, 1);
+  g.fillStyle = lv >= 7 ? '#fff2bc' : '#ffd45c';
+  for(i = 0; i < n; i++){
+    var d = txt.charCodeAt(i) - 48;
+    if(d < 0 || d > 9) d = 0;
+    for(j = 0; j < 5; j++){
+      for(r = 0; r < 3; r++){
+        if(GD_DIG[d * 5 + j] & (4 >> r)) g.fillRect(bx + 2 + i * (dw + gap) + r * 2, by + 1 + j * 2, 2, 2);
+      }
+    }
+  }
 }
 function gdTowerDraw(g, x, base, t){
   var def = gdDef(t.type);
@@ -3140,13 +3976,10 @@ function gdTowerDraw(g, x, base, t){
     g.beginPath(); g.ellipse(x, base - 1, 10, 3, 0, 0, 6.2832); g.stroke();
   }
 
-  var pips = Math.min(5, lv);
-  for(i = 0; i < pips; i++){
-    gdPx(g, '#ffcf5c', x - 7 + i * 3, base - 3, 2, 2);
-  }
+  gdLvBadge(g, x, base, lv);
 }
 function gdFoeDraw(g, e){
-  var sc = e.big === 2 ? 1.5 : (e.big === 1 ? 1.16 : 0.84);
+  var sc = e.big === 2 ? 1.95 : (e.big === 1 ? 1.5 : 1.22);
   g.save();
   g.translate(Math.round(e.x), Math.round(e.y) + 1);
   g.scale(sc, sc);
@@ -3213,155 +4046,485 @@ function gdFoeDraw(g, e){
 function gdSlotPaint(g, i){
   var st = gdState();
   var sl = GD_SLOTS[i];
-  var upper = i < 3;
-  g.fillStyle = 'rgba(0,0,0,.22)';
-  g.beginPath(); g.ellipse(sl.x, sl.y + 1, 11, 3, 0, 0, 6.2832); g.fill();
-  if(upper){
-    g.fillStyle = '#514969'; g.fillRect(sl.x - 11, sl.y - 3, 22, 5);
-    g.fillStyle = '#6a6187'; g.fillRect(sl.x - 11, sl.y - 3, 22, 1);
-  } else {
-    g.fillStyle = '#3a4a38'; g.fillRect(sl.x - 10, sl.y - 2, 20, 4);
+  var tw = st.towers[i];
+  var isSel = (gdSel === i);
+  var puls = 0.5 + 0.5 * Math.sin(gdClock * 2.6 + i * 0.9);
+  // 石台（提高对比度，六处都能一眼看到）
+  g.fillStyle = 'rgba(0,0,0,.17)';
+  g.beginPath(); g.ellipse(sl.x, sl.y + 1, 21, 4.5, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#4e4a52';
+  g.fillRect(sl.x - 20, sl.y - 5, 40, 7);
+  g.fillStyle = '#7b7482';
+  g.fillRect(sl.x - 20, sl.y - 5, 40, 1);
+  g.fillStyle = '#38343e';
+  g.fillRect(sl.x - 20, sl.y + 1, 40, 1);
+  if(sl.hot){
+    var hp2 = 0.62 + 0.30 * puls;
+    g.fillStyle = 'rgba(255,214,110,' + hp2.toFixed(3) + ')';
+    g.fillRect(sl.x - 20, sl.y - 6, 2, 9);
+    g.fillRect(sl.x + 18, sl.y - 6, 2, 9);
   }
-  if(gdSel === i){
-    var def = st.towers[i] ? gdDef(st.towers[i].type) : null;
+  if(!tw){
+    if(sl.hot){
+      /* 优质塔位：地面金环 + 金晕 + 更亮更粗的金加号，干净但有分量 */
+      var p2 = 0.5 + 0.5 * puls;
+      g.fillStyle = 'rgba(255,200,80,' + (0.08 + 0.12 * p2).toFixed(3) + ')';
+      g.beginPath(); g.ellipse(sl.x, sl.y - 1, 25, 10, 0, 0, 6.2832); g.fill();
+      g.strokeStyle = 'rgba(255,220,126,' + (0.52 + 0.34 * p2).toFixed(3) + ')';
+      g.lineWidth = 2;
+      g.beginPath(); g.ellipse(sl.x, sl.y - 1, 24.5, 9.5, 0, 0, 6.2832); g.stroke();
+      g.strokeStyle = 'rgba(255,236,180,' + (0.16 + 0.16 * p2).toFixed(3) + ')';
+      g.beginPath(); g.ellipse(sl.x, sl.y - 1, 18, 6.5, 0, 0, 6.2832); g.stroke();
+      g.fillStyle = 'rgba(255,228,146,' + (isSel ? 1 : 0.86 + 0.14 * p2).toFixed(3) + ')';
+      g.fillRect(sl.x - 2, sl.y - 31, 4, 17);
+      g.fillRect(sl.x - 8, sl.y - 24.5, 16, 4);
+      g.fillStyle = 'rgba(255,214,110,.55)';
+      g.fillRect(sl.x - 2, sl.y - 30, 4, 1);
+    } else {
+      /* 普通塔位：低调象牙加号，不抢优质塔位的戏 */
+      g.fillStyle = 'rgba(166,174,196,' + (isSel ? 1 : 0.50) + ')';
+      g.fillRect(sl.x - 1, sl.y - 25, 2, 11);
+      g.fillRect(sl.x - 5.5, sl.y - 20.5, 11, 2);
+    }
+    if(isSel){
+      g.strokeStyle = 'rgba(255,224,140,.9)'; g.lineWidth = 1;
+      g.strokeRect(sl.x - 18.5, sl.y - 32.5, 37, 32);
+    }
+  } else if(isSel){
+    var def = gdDef(tw.type);
     if(def){
-      g.strokeStyle = 'rgba(255,207,92,.18)'; g.lineWidth = 1;
+      g.strokeStyle = 'rgba(255,207,92,.22)'; g.lineWidth = 1;
       g.setLineDash([3, 4]);
-      g.beginPath(); g.arc(sl.x, sl.y - 6, def.range, 0, 6.2832); g.stroke();
+      g.beginPath(); g.arc(sl.x, sl.y - 6, gdRange(def, tw.lv), 0, 6.2832); g.stroke();
       g.setLineDash([]);
     }
     g.strokeStyle = '#ffcf5c'; g.lineWidth = 1;
     g.strokeRect(sl.x - 12.5, sl.y - 4.5, 25, 7);
   }
-  if(st.towers[i]) gdTowerDraw(g, sl.x, sl.y, st.towers[i]);
-  else if(gdSel === i){
-    g.fillStyle = 'rgba(255,207,92,.55)';
-    g.fillRect(sl.x - 1, sl.y - 10, 2, 6);
-    g.fillRect(sl.x - 3, sl.y - 8, 6, 2);
-  } else {
-    g.fillStyle = 'rgba(170,152,210,.30)';
-    g.fillRect(sl.x - 2, sl.y - 9, 4, 7);
+  if(tw) gdTowerDraw(g, sl.x, sl.y, tw);
+}
+/* ---------- 地面装饰：树 / 石 / 灌木 / 岩台 / 水塘 / 麦田 ---------- */
+function gdConifer(g, x, y, s){
+  g.fillStyle = 'rgba(0,0,0,.17)';
+  g.beginPath(); g.ellipse(x, y + 1, 7 * s, 2.4 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#2a1e14'; g.fillRect(Math.round(x - 1.2 * s), Math.round(y - 4 * s), Math.max(2, 2.4 * s), Math.max(3, 4 * s));
+  var tier = [[9, 7, '#1b3325'], [7, 6.2, '#22432c'], [4.6, 5.4, '#2b5436']];
+  for(var i = 0; i < 3; i++){
+    var w = tier[i][0] * s, hh = tier[i][1] * s, by = y - 4 * s - i * 4.4 * s;
+    g.fillStyle = tier[i][2];
+    g.beginPath(); g.moveTo(x, by - hh * 1.7); g.lineTo(x + w, by); g.lineTo(x - w, by); g.closePath(); g.fill();
   }
+  g.fillStyle = 'rgba(126,196,146,.14)';
+  g.fillRect(Math.round(x - 1.5 * s), Math.round(y - 21 * s), Math.max(1, 2 * s), Math.round(7 * s));
+}
+function gdBroadleaf(g, x, y, s){
+  g.fillStyle = 'rgba(0,0,0,.17)';
+  g.beginPath(); g.ellipse(x, y + 1, 8 * s, 2.6 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#33251a'; g.fillRect(Math.round(x - 1.5 * s), Math.round(y - 9 * s), Math.max(2, 3 * s), Math.round(10 * s));
+  g.fillStyle = '#23412c';
+  g.beginPath(); g.ellipse(x, y - 14 * s, 9 * s, 7 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#2d5236';
+  g.beginPath(); g.ellipse(x - 3 * s, y - 17 * s, 6 * s, 5 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#38633f';
+  g.beginPath(); g.ellipse(x + 3 * s, y - 16 * s, 5 * s, 4.4 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = 'rgba(140,205,150,.16)';
+  g.beginPath(); g.ellipse(x - 4 * s, y - 19 * s, 3 * s, 2 * s, 0, 0, 6.2832); g.fill();
+}
+function gdBush(g, x, y, s){
+  g.fillStyle = 'rgba(0,0,0,.14)';
+  g.beginPath(); g.ellipse(x, y + 1, 6 * s, 2 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#26432e';
+  g.beginPath(); g.ellipse(x, y - 2 * s, 6 * s, 4 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#2f5438';
+  g.beginPath(); g.ellipse(x - 2 * s, y - 4 * s, 3.6 * s, 2.6 * s, 0, 0, 6.2832); g.fill();
+}
+function gdRock(g, x, y, s){
+  s = s || 1;
+  g.fillStyle = 'rgba(0,0,0,.15)';
+  g.beginPath(); g.ellipse(x, y + 2, 6 * s, 2 * s, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#454852'; g.fillRect(Math.round(x - 4 * s), Math.round(y - 3 * s), Math.round(8 * s), Math.round(4 * s));
+  g.fillStyle = '#5b6070'; g.fillRect(Math.round(x - 4 * s), Math.round(y - 3 * s), Math.round(8 * s), 1);
+  g.fillStyle = '#34363f'; g.fillRect(Math.round(x + 1 * s), Math.round(y - 1 * s), Math.round(3 * s), 2);
+}
+function gdCliffDraw(g, c){
+  var x = c.x, y = c.y, w = c.w, i;
+  g.fillStyle = 'rgba(0,0,0,.32)';
+  g.beginPath(); g.ellipse(x, y + 5, w * 0.55, 9, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#3b3e4b';
+  g.beginPath();
+  g.moveTo(x - w * 0.52, y + 2); g.lineTo(x - w * 0.40, y - 18);
+  g.lineTo(x + w * 0.40, y - 18); g.lineTo(x + w * 0.52, y + 2);
+  g.closePath(); g.fill();
+  g.fillStyle = '#4a4e5e';
+  g.beginPath(); g.ellipse(x, y - 18, w * 0.40, 7, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#31503a';
+  g.beginPath(); g.ellipse(x, y - 19, w * 0.35, 5.4, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#2b2d38';
+  for(i = 0; i < 5; i++) g.fillRect(Math.round(x - 16 + i * 8), Math.round(y - 15 + (i % 2) * 5), 1, 7);
+  g.fillStyle = 'rgba(168,178,208,.12)';
+  g.fillRect(Math.round(x - w * 0.46), Math.round(y - 12), 3, 11);
+  g.fillStyle = 'rgba(168,178,208,.07)';
+  g.fillRect(Math.round(x + w * 0.30), Math.round(y - 15), 2, 13);
+}
+function gdPondBase(g, p){
+  g.fillStyle = '#3a3a2b';
+  g.beginPath(); g.ellipse(p.x, p.y, p.rx + 8, p.ry + 6, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#2a2a1f';
+  g.beginPath(); g.ellipse(p.x, p.y + 1, p.rx + 3, p.ry + 2, 0, 0, 6.2832); g.fill();
+  var wg = g.createLinearGradient(0, p.y - p.ry, 0, p.y + p.ry);
+  wg.addColorStop(0, '#22445e'); wg.addColorStop(1, '#0e1f31');
+  g.fillStyle = wg;
+  g.beginPath(); g.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, 6.2832); g.fill();
+  g.fillStyle = 'rgba(150,205,235,.13)';
+  g.beginPath(); g.ellipse(p.x - 5, p.y - p.ry * 0.34, p.rx * 0.62, p.ry * 0.34, 0, 0, 6.2832); g.fill();
+  g.fillStyle = 'rgba(178,196,214,.14)';
+  g.beginPath(); g.ellipse(p.x, p.y - 1, p.rx - 2, p.ry - 1, 0, 0, 6.2832); g.fill();
+  g.fillStyle = 'rgba(255,238,180,.16)';
+  g.fillRect(p.x - 3, p.y - p.ry + 4, 7, Math.round(p.ry * 0.9));
+  var i;
+  for(i = 0; i < 9; i++){
+    var rx = p.x - p.rx + (i + 0.5) * (p.rx * 2 / 9) + (hash(i * 3.3) - 0.5) * 6;
+    var ry = p.y + (hash(i * 7.1) - 0.5) * p.ry * 1.2;
+    g.fillStyle = '#2c4a30'; g.fillRect(Math.round(rx), Math.round(ry - 9), 1, 9);
+    g.fillStyle = '#3d6640'; g.fillRect(Math.round(rx - 1), Math.round(ry - 11), 3, 3);
+  }
+}
+function gdPondRipple(g, p){
+  var i;
+  for(i = 0; i < 3; i++){
+    var t = (gdClock * 0.22 + i * 0.34) % 1;
+    g.strokeStyle = 'rgba(180,232,255,' + (0.20 * (1 - t)).toFixed(3) + ')';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.ellipse(p.x + (i - 1) * p.rx * 0.44, p.y + (i % 2 ? 3 : -2), 5 + t * 11, 1.6 + t * 3, 0, 0, 6.2832);
+    g.stroke();
+  }
+}
+function gdFieldDraw(g, f){
+  var i, j;
+  g.fillStyle = 'rgba(0,0,0,.22)';
+  g.fillRect(f.x - f.w / 2 + 3, f.y - f.h / 2 + 4, f.w, f.h);
+  g.fillStyle = '#3b3221';
+  g.fillRect(f.x - f.w / 2, f.y - f.h / 2, f.w, f.h);
+  g.fillStyle = '#4a3f28';
+  g.fillRect(f.x - f.w / 2, f.y - f.h / 2, f.w, 1);
+  for(var yy = f.y - f.h / 2 + 5; yy < f.y + f.h / 2 - 2; yy += 7){
+    for(var xx = f.x - f.w / 2 + 6; xx < f.x + f.w / 2 - 4; xx += 6){
+      g.fillStyle = '#b9994a'; g.fillRect(Math.round(xx), Math.round(yy), 1, 4);
+      g.fillStyle = '#d9c06a'; g.fillRect(Math.round(xx), Math.round(yy - 1), 2, 2);
+    }
+  }
+  /* 篱笆 */
+  g.fillStyle = '#5c4527';
+  g.fillRect(f.x - f.w / 2, f.y + f.h / 2 - 2, f.w, 1);
+  for(i = 0; i <= 4; i++){
+    var fx = f.x - f.w / 2 + i * (f.w / 4);
+    g.fillStyle = '#6b5130'; g.fillRect(Math.round(fx), Math.round(f.y + f.h / 2 - 8), 2, 8);
+    g.fillStyle = '#7d6039'; g.fillRect(Math.round(fx), Math.round(f.y + f.h / 2 - 8), 1, 3);
+  }
+}
+function gdTorchBase(g, t){
+  g.fillStyle = 'rgba(0,0,0,.17)';
+  g.beginPath(); g.ellipse(t.x, t.y + 1, 4, 1.6, 0, 0, 6.2832); g.fill();
+  g.fillStyle = '#241a12'; g.fillRect(Math.round(t.x - 1), Math.round(t.y - 27), 3, 28);
+  g.fillStyle = '#3d2b19'; g.fillRect(Math.round(t.x - 1), Math.round(t.y - 27), 1, 28);
+  g.fillStyle = '#2f2318'; g.fillRect(Math.round(t.x - 4), Math.round(t.y - 31), 9, 4);
+  g.fillStyle = '#4d3a1f'; g.fillRect(Math.round(t.x - 4), Math.round(t.y - 32), 9, 1);
+}
+function gdTorchFlame(g, t){
+  var f = 0.72 + 0.28 * Math.sin(gdClock * 6.4 + t.x * 0.09);
+  var cy = t.y - 35;
+  var rg = g.createRadialGradient(t.x, cy, 2, t.x, cy, 30 * f);
+  rg.addColorStop(0, 'rgba(255,186,86,.26)');
+  rg.addColorStop(0.55, 'rgba(255,150,60,.10)');
+  rg.addColorStop(1, 'rgba(255,140,60,0)');
+  g.fillStyle = rg;
+  g.beginPath(); g.arc(t.x, cy, 30 * f, 0, 6.2832); g.fill();
+  g.fillStyle = '#ff8f3a'; g.fillRect(Math.round(t.x - 2), Math.round(cy - 2 - f * 3), 5, Math.round(7 + f * 3));
+  g.fillStyle = '#ffd76a'; g.fillRect(Math.round(t.x - 1), Math.round(cy - 1 - f * 2), 3, Math.round(5 + f * 2));
+  g.fillStyle = 'rgba(255,246,200,.85)'; g.fillRect(Math.round(t.x), Math.round(cy + 1), 1, 2);
+}
+/* 敌国城门（山道尽头） */
+function gdGateKeep(g){
+  var y0 = GD_PATH[0].y, i;
+  var x0 = 640;
+  g.save();
+  g.translate(690, y0 + 8); g.scale(0.94, 0.94); g.translate(-690, -(y0 + 8));
+  g.fillStyle = '#221a30';
+  g.fillRect(x0, y0 - 62, 58, 64);
+  g.fillStyle = '#191225';
+  for(i = 0; i < 5; i++) g.fillRect(x0 + i * 12, y0 - 70, 8, 9);
+  g.fillStyle = '#2b2138';
+  g.fillRect(x0 - 10, y0 - 84, 16, 128);
+  g.fillRect(x0 + 50, y0 - 78, 16, 122);
+  g.fillStyle = '#191225';
+  g.fillRect(x0 - 10, y0 - 84, 16, 4);
+  g.fillRect(x0 + 50, y0 - 78, 16, 4);
+  for(i = 0; i < 3; i++){ g.fillRect(x0 - 9 + i * 6, y0 - 92, 5, 9); g.fillRect(x0 + 51 + i * 5, y0 - 86, 4, 9); }
+  /* 门洞（王道的入口） */
+  g.fillStyle = '#0b0713';
+  g.fillRect(x0 + 14, y0 - 34, 30, 36);
+  g.fillStyle = '#3a2a1a';
+  g.fillRect(x0 + 14, y0 - 36, 30, 3);
+  g.fillStyle = 'rgba(255,178,90,.22)';
+  g.fillRect(x0 + 16, y0 - 30, 26, 32);
+  g.fillStyle = 'rgba(255,214,140,.55)';
+  g.fillRect(x0 + 16, y0 - 30, 26, 1);
+  /* 窗口灯 */
+  g.fillStyle = '#ffcf7a';
+  g.fillRect(x0 + 3, y0 - 52, 2, 3); g.fillRect(x0 + 44, y0 - 46, 2, 3);
+  g.fillRect(x0 - 6, y0 - 62, 2, 3); g.fillRect(x0 + 56, y0 - 56, 2, 3);
+  /* 旗幡 */
+  g.fillStyle = '#6d2a30'; g.fillRect(x0 + 20, y0 - 96, 2, 26);
+  g.fillStyle = '#a03a3f'; g.fillRect(x0 + 22, y0 - 96, 13, 8);
+  g.fillStyle = '#d3a24a'; g.fillRect(x0 + 27, y0 - 93, 3, 3);
+  /* 门口火盆 */
+  for(i = 0; i < 2; i++){
+    var bx = x0 + (i ? 46 : -2);
+    g.fillStyle = '#3a2c1c'; g.fillRect(bx, y0 - 22, 6, 4);
+    g.fillStyle = '#ffb14a'; g.fillRect(bx + 1, y0 - 27, 3, 5);
+    g.fillStyle = '#ffe08a'; g.fillRect(bx + 2, y0 - 26, 1, 3);
+  }
+  g.restore();
+}
+/* 小村庄：几间暖窗小屋 */
+var GD_VILLAGE = null;
+function gdVillage(g, v){
+  if(!v) return;
+  var i;
+  var rg = g.createRadialGradient(v.x, v.y, 6, v.x, v.y, 86);
+  rg.addColorStop(0, 'rgba(255,186,96,.22)');
+  rg.addColorStop(1, 'rgba(255,186,96,0)');
+  g.fillStyle = rg; g.beginPath(); g.ellipse(v.x, v.y, 92, 44, 0, 0, 6.2832); g.fill();
+  var huts = [[-46, 4, 30, 20], [-8, -4, 34, 22], [30, 6, 26, 18], [-20, 18, 26, 16]];
+  for(i = 0; i < huts.length; i++){
+    var hx = v.x + huts[i][0], hy = v.y + huts[i][1], hw = huts[i][2], hh = huts[i][3];
+    g.fillStyle = 'rgba(0,0,0,.18)';
+    g.fillRect(hx - hw / 2 + 2, hy + 1, hw, 3);
+    g.fillStyle = '#4a3b2c'; g.fillRect(hx - hw / 2, hy - hh, hw, hh);
+    g.fillStyle = '#5f4c37'; g.fillRect(hx - hw / 2, hy - hh, hw, 2);
+    g.fillStyle = '#2b2118'; g.fillRect(hx - hw / 2, hy - 2, hw, 2);
+    g.fillStyle = (i % 2) ? '#7c3c33' : '#6c4a2f';
+    g.beginPath(); g.moveTo(hx - hw / 2 - 4, hy - hh); g.lineTo(hx, hy - hh - hh * 0.64); g.lineTo(hx + hw / 2 + 4, hy - hh); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,214,150,.20)';
+    g.beginPath(); g.moveTo(hx - hw / 2 - 4, hy - hh); g.lineTo(hx, hy - hh - hh * 0.64); g.lineTo(hx - hw * 0.1, hy - hh); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,206,124,.22)'; g.fillRect(hx - 7, hy - hh + 3, 13, 10);
+    g.fillStyle = '#ffcf7a'; g.fillRect(hx - 4, hy - hh + 5, 7, 6);
+    g.fillStyle = '#2e2419'; g.fillRect(hx + hw / 2 - 10, hy - 9, 6, 9);
+  }
+}
+/* ---------- 王道 ---------- */
+function gdRoad(g){
+  var i, p;
+  g.save();
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.strokeStyle = '#150f22'; g.lineWidth = 35;
+  g.beginPath();
+  for(i = 0; i < GD_PATH.length; i++){
+    p = GD_PATH[i];
+    if(i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y);
+  }
+  g.stroke();
+  g.strokeStyle = '#3a3151'; g.lineWidth = 30; g.stroke();
+  g.strokeStyle = '#544a72'; g.lineWidth = 24; g.stroke();
+  g.strokeStyle = '#6f6394'; g.lineWidth = 16; g.stroke();
+  g.strokeStyle = 'rgba(190,182,232,.16)'; g.lineWidth = 3; g.stroke();
+  g.restore();
+  for(i = 0; i < GD_COBBLE.length; i++){
+    var c = GD_COBBLE[i];
+    g.fillStyle = c.r > 0.55 ? 'rgba(148,140,180,.62)' : 'rgba(118,110,150,.58)';
+    g.fillRect(Math.round(c.x) - 4, Math.round(c.y) - 3, 9, 6);
+    g.fillStyle = 'rgba(196,188,226,.30)';
+    g.fillRect(Math.round(c.x) - 4, Math.round(c.y) - 3, 9, 1);
+  }
+}
+/* 一道山脊剪影：山尖 + 山坳交替，连成一整条 */
+function gdRidge(g, yBase, hMin, hMax, seed, color, step){
+  var x = -50, i = 0;
+  g.fillStyle = color;
+  g.beginPath();
+  g.moveTo(-50, yBase);
+  while(x < GD_W + 70){
+    var h = hMin + hash(seed + i * 3.71) * (hMax - hMin);
+    g.lineTo(x + step * 0.5, yBase - h);
+    x += step;
+    g.lineTo(x, yBase - h * 0.30);
+    i++;
+  }
+  g.lineTo(GD_W + 70, yBase);
+  g.closePath();
+  g.fill();
+}
+/* ---------- 静态地形烘焙：一次画好，逐帧只贴图 ---------- */
+var gdT = null, gdTx = null;
+function gdBakeTerrain(){
+  if(!gdT){ try { gdT = document.createElement('canvas'); } catch(e){ gdT = null; return; } }
+  gdT.width = GD_W; gdT.height = GD_H;
+  var g = gdT.getContext('2d');
+  if(!g) return;
+  g.imageSmoothingEnabled = false;
+  gdTx = g;
+  var topY = GD_TOPY, i, x, y;
+
+  /* 夜空 */
+  var sky = g.createLinearGradient(0, 0, 0, topY + 8);
+  sky.addColorStop(0, '#07060f'); sky.addColorStop(0.45, '#151030'); sky.addColorStop(1, '#35243f');
+  g.fillStyle = sky; g.fillRect(0, 0, GD_W, topY + 8);
+  for(i = 0; i < 170; i++){
+    x = Math.floor(hash(i * 3.11) * GD_W);
+    y = Math.floor(hash(i * 8.7) * (topY - 8));
+    g.fillStyle = (i % 11 === 0) ? 'rgba(255,232,168,.85)' : (i % 4 === 0 ? 'rgba(190,178,236,.55)' : 'rgba(140,126,196,.42)');
+    g.fillRect(x, y, 1, 1);
+  }
+  /* 薄云 */
+  for(i = 0; i < 5; i++){
+    var cx2 = 40 + hash(i * 4.4) * (GD_W - 160);
+    var cy2 = 60 + hash(i * 7.9) * 70;
+    g.fillStyle = 'rgba(120,112,178,' + (0.06 + hash(i * 2.2) * 0.05).toFixed(3) + ')';
+    g.beginPath(); g.ellipse(cx2, cy2, 54 + hash(i) * 40, 6, 0, 0, 6.2832); g.fill();
+  }
+  /* 远山：两道连续山脊，锯齿状，不靠三角拼接 */
+  gdRidge(g, topY + 10, 34, 96, 1.7, '#2c2052', 92);
+  gdRidge(g, topY + 12, 14, 54, 9.3, '#191232', 68);
+  g.fillStyle = 'rgba(196,202,238,.10)';
+  g.fillRect(0, topY - 34, GD_W, 2);
+  /* 月亮：压在山脊前，贴着可视天空下沿 */
+  var mx2 = 604, my2 = topY - 62;
+  var hg = g.createRadialGradient(mx2, my2, 8, mx2, my2, 58);
+  hg.addColorStop(0, 'rgba(248,226,168,.26)');
+  hg.addColorStop(0.42, 'rgba(248,226,168,.08)');
+  hg.addColorStop(1, 'rgba(248,226,168,0)');
+  g.fillStyle = hg; g.beginPath(); g.arc(mx2, my2, 58, 0, 6.2832); g.fill();
+  g.fillStyle = '#f8e7b6'; g.beginPath(); g.arc(mx2, my2, 15, 0, 6.2832); g.fill();
+  g.fillStyle = '#e6d199'; g.fillRect(mx2 - 5, my2 - 3, 4, 3); g.fillRect(mx2 + 4, my2 + 4, 3, 2);
+
+  var hzg = g.createLinearGradient(0, topY - 66, 0, topY + 10);
+  hzg.addColorStop(0, 'rgba(60,50,98,0)');
+  hzg.addColorStop(1, 'rgba(70,58,112,.20)');
+  g.fillStyle = hzg; g.fillRect(0, topY - 68, GD_W, 80);
+  /* 远处针叶林剪影 */
+  for(i = 0; i < 48; i++){
+    var px2 = 4 + i * 15 + (hash(i * 2.1) - 0.5) * 7;
+    var ph2 = 9 + hash(i * 5.7) * 13;
+    g.fillStyle = '#120e24';
+    g.beginPath(); g.moveTo(px2, topY + 8 - ph2); g.lineTo(px2 + 6, topY + 10); g.lineTo(px2 - 6, topY + 10); g.closePath(); g.fill();
+  }
+
+  /* 草地 */
+  var grass = g.createLinearGradient(0, topY - 2, 0, GD_H);
+  grass.addColorStop(0, '#2e4026'); grass.addColorStop(0.30, '#3b5334'); grass.addColorStop(0.72, '#334630'); grass.addColorStop(1, '#22301f');
+  g.fillStyle = grass; g.fillRect(0, topY - 2, GD_W, GD_H - topY + 2);
+  for(i = 0; i < 15; i++){
+    var bx = hash(i * 3.9) * GD_W, by = topY + 34 + hash(i * 7.7) * (GD_H - topY - 70);
+    var br = 56 + hash(i * 5.3) * 112;
+    var rg2 = g.createRadialGradient(bx, by, 4, bx, by, br);
+    rg2.addColorStop(0, hash(i * 9.1) > 0.5 ? 'rgba(10,16,12,.20)' : 'rgba(92,116,74,.12)');
+    rg2.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg2; g.beginPath(); g.ellipse(bx, by, br, br * 0.6, 0, 0, 6.2832); g.fill();
+  }
+  var ml = g.createRadialGradient(600, topY - 40, 30, 600, topY - 40, 520);
+  ml.addColorStop(0, 'rgba(176,200,255,.10)');
+  ml.addColorStop(1, 'rgba(176,200,255,0)');
+  g.fillStyle = ml; g.fillRect(0, topY - 2, GD_W, GD_H - topY + 2);
+
+  for(i = 0; i < 640; i++){
+    x = Math.floor(hash(i * 5.7) * GD_W);
+    y = topY + Math.floor(hash(i * 9.3) * (GD_H - topY));
+    g.fillStyle = i % 5 ? 'rgba(58,88,52,.50)' : 'rgba(80,114,66,.50)';
+    g.fillRect(x, y, 2, 1);
+    if(i % 9 === 0){ g.fillStyle = 'rgba(100,138,84,.42)'; g.fillRect(x, y - 1, 1, 2); }
+  }
+  for(i = 0; i < 34; i++){
+    x = 20 + Math.floor(hash(i * 12.7) * (GD_W - 40));
+    y = topY + 30 + Math.floor(hash(i * 15.3) * (GD_H - topY - 60));
+    g.fillStyle = i % 3 ? 'rgba(226,214,160,.55)' : 'rgba(198,176,230,.45)';
+    g.fillRect(x, y, 1, 1);
+  }
+
+  /* 地貌 */
+  if(GD_POND) gdPondBase(g, GD_POND);
+  if(GD_FIELD) gdFieldDraw(g, GD_FIELD);
+  for(i = 0; i < GD_CLIFF.length; i++) gdCliffDraw(g, GD_CLIFF[i]);
+
+  /* 山脚暗林：压住地平线，让草地有纵深 */
+  for(i = 0; i < 26; i++){
+    var bfx = -10 + i * 29 + (hash(i * 3.3) - 0.5) * 14;
+    var bfh = 14 + hash(i * 7.1) * 20;
+    g.fillStyle = 'rgba(12,16,20,.72)';
+    g.beginPath(); g.moveTo(bfx, topY + 6 - bfh); g.lineTo(bfx + 11, topY + 12); g.lineTo(bfx - 11, topY + 12); g.closePath(); g.fill();
+  }
+
+  /* 王道 */
+  gdRoad(g);
+
+  /* 村庄 */
+  gdVillage(g, GD_VILLAGE);
+
+  /* 装饰 */
+  for(i = 0; i < GD_DECOR.length; i++){
+    var dc = GD_DECOR[i];
+    if(dc.k === 0) gdConifer(g, dc.x, dc.y, dc.s * 1.5);
+    else if(dc.k === 1) gdBroadleaf(g, dc.x, dc.y, dc.s * 1.45);
+    else if(dc.k === 2) gdBush(g, dc.x, dc.y, dc.s * 1.2);
+    else if(dc.k === 3) gdRock(g, dc.x, dc.y, dc.s * 1.1);
+    else if(dc.k === 4) gdConifer(g, dc.x, dc.y, dc.s * 1.05);
+    else {
+      g.fillStyle = 'rgba(60,92,54,.65)';
+      g.fillRect(Math.round(dc.x), Math.round(dc.y), 3, 1);
+      g.fillRect(Math.round(dc.x + 2), Math.round(dc.y - 2), 1, 3);
+      g.fillRect(Math.round(dc.x - 2), Math.round(dc.y - 1), 1, 2);
+    }
+  }
+  for(i = 0; i < GD_TORCH.length; i++) gdTorchBase(g, GD_TORCH[i]);
+  gdGateKeep(g);
+}
+function gdVignette(g){
+  var vg = g.createRadialGradient(GD_W / 2, GD_H * 0.52, Math.min(GD_W, GD_H) * 0.30, GD_W / 2, GD_H * 0.52, Math.max(GD_W, GD_H) * 0.86);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(5,3,12,.52)');
+  g.fillStyle = vg; g.fillRect(0, 0, GD_W, GD_H);
 }
 function gdDraw(){
   var g = gdCtx;
   if(!g) return;
-  var i, x, y;
+  var i;
   gdClock += 0.05;
+  if(!gdT || gdT.width !== GD_W || gdT.height !== GD_H) gdBakeTerrain();
+  g.clearRect(0, 0, GD_W, GD_H);
+  if(gdTx) g.drawImage(gdT, 0, 0);
 
-  // 夜空
-  var sky = g.createLinearGradient(0, 0, 0, 108);
-  sky.addColorStop(0, '#100d1f'); sky.addColorStop(0.55, '#241a3e'); sky.addColorStop(1, '#4a2f4e');
-  g.fillStyle = sky; g.fillRect(0, 0, GD_W, 108);
-  for(i = 0; i < 56; i++){
-    x = Math.floor(hash(i * 3.11) * GD_W);
-    y = Math.floor(hash(i * 8.7) * 76);
-    g.fillStyle = (i % 7 === 0) ? '#ffe6a8' : 'rgba(158,142,210,.72)';
-    g.fillRect(x, y, 1, 1);
-  }
-  // 月与月晕
-  var halo = g.createRadialGradient(408, 30, 8, 408, 30, 32);
-  halo.addColorStop(0, 'rgba(246,226,170,.30)');
-  halo.addColorStop(0.45, 'rgba(246,226,170,.10)');
-  halo.addColorStop(1, 'rgba(246,226,170,0)');
-  g.fillStyle = halo; g.beginPath(); g.arc(408, 30, 32, 0, 6.2832); g.fill();
-  g.fillStyle = '#f6e6b4'; g.beginPath(); g.arc(408, 30, 12, 0, 6.2832); g.fill();
-  g.fillStyle = '#241a3e'; g.beginPath(); g.arc(415, 26, 11, 0, 6.2832); g.fill();
-
-  // 远山
-  for(i = 0; i < 5; i++){
-    var mx = -40 + i * 118;
-    g.fillStyle = (i % 2) ? '#1b1533' : '#221a3f';
-    g.beginPath(); g.moveTo(mx, 104); g.lineTo(mx + 66, 74 + (i % 3) * 8); g.lineTo(mx + 138, 104); g.closePath(); g.fill();
-  }
-  // 远处敌国城堡剪影
-  g.fillStyle = '#191233';
-  g.fillRect(352, 74, 30, 30); g.fillRect(392, 66, 18, 38); g.fillRect(420, 78, 26, 26);
-  for(i = 0; i < 4; i++){ g.fillRect(352 + i * 8, 70, 4, 5); g.fillRect(420 + i * 7, 74, 4, 5); }
-  g.fillRect(398, 54, 2, 12);
-  g.fillStyle = '#7a2f35'; g.fillRect(400, 54, 7, 4);
-  g.fillStyle = '#ffcf7a'; g.fillRect(358, 86, 2, 3); g.fillRect(398, 80, 2, 3); g.fillRect(430, 88, 2, 3);
-
-  // 城墙（挡在路后）
-  g.fillStyle = '#3b3450'; g.fillRect(0, 88, GD_W, 16);
-  for(i = 0; i < GD_W; i += 12){
-    g.fillStyle = i % 24 ? '#443d5b' : '#3f3855'; g.fillRect(i, 88, 11, 16);
-  }
-  for(i = 0; i < GD_W; i += 14){
-    g.fillStyle = '#4c4566'; g.fillRect(i + 1, 82, 8, 7);
-    g.fillStyle = '#565073'; g.fillRect(i + 1, 82, 8, 1);
-  }
-  g.fillStyle = '#2b2540'; g.fillRect(0, 86, GD_W, 3);
-  // 墙上火把
-  for(i = 0; i < 6; i++){
-    var tx = 56 + i * 76;
-    g.fillStyle = '#2a2338'; g.fillRect(tx, 90, 2, 6);
-    var fl = 1 + Math.sin(gdClock * 7 + i) * 0.35;
-    g.fillStyle = 'rgba(255,170,70,.18)';
-    g.beginPath(); g.arc(tx + 1, 88, 10 * fl, 0, 6.2832); g.fill();
-    g.fillStyle = '#ffa54a'; g.fillRect(tx - 1, 85, 4, 5);
-    g.fillStyle = '#ffe0a0'; g.fillRect(tx, 86, 2, 3);
+  /* 动态层：水面涟漪、火把、萤火 */
+  if(GD_POND) gdPondRipple(g, GD_POND);
+  for(i = 0; i < GD_TORCH.length; i++) gdTorchFlame(g, GD_TORCH[i]);
+  for(i = 0; i < GD_FIRE.length; i++){
+    var ff = GD_FIRE[i];
+    var ft = gdClock * 0.55 + ff.p;
+    var fx2 = ff.x + Math.cos(ft) * ff.r;
+    var fy2 = ff.y + Math.sin(ft * 1.3) * ff.r * 0.5;
+    var fa = 0.18 + 0.42 * Math.abs(Math.sin(gdClock * 2.1 + ff.p));
+    g.fillStyle = 'rgba(198,255,150,' + fa.toFixed(3) + ')';
+    g.fillRect(Math.round(fx2), Math.round(fy2), 2, 2);
   }
 
-  // 王道
-  g.fillStyle = '#4b4460'; g.fillRect(0, 104, GD_W, 18);
-  g.fillStyle = '#565070'; g.fillRect(0, 104, GD_W, 2);
-  for(i = 0; i < 30; i++){
-    var bx = i * 17;
-    g.fillStyle = (i % 2) ? '#4f4867' : '#474059';
-    g.fillRect(bx, 107, 15, 7);
-    g.fillRect(bx + 8, 115, 15, 7);
-  }
-  g.fillStyle = '#3a3450'; g.fillRect(0, 122, GD_W, 2);
-  g.fillStyle = '#615a7c'; g.fillRect(0, 104, GD_W, 1);
-
-  // 王宫前草地
-  var grass = g.createLinearGradient(0, 124, 0, GD_H);
-  grass.addColorStop(0, '#2c3b2f'); grass.addColorStop(1, '#1c2620');
-  g.fillStyle = grass; g.fillRect(0, 124, GD_W, GD_H - 124);
-  for(i = 0; i < 90; i++){
-    x = Math.floor(hash(i * 5.7) * GD_W);
-    y = 126 + Math.floor(hash(i * 9.3) * 50);
-    g.fillStyle = i % 3 ? '#33452f' : '#3c5038';
-    g.fillRect(x, y, 2, 1);
-  }
-  // 前景杂物：石块与灌木
-  for(i = 0; i < 26; i++){
-    x = 70 + Math.floor(hash(i * 2.37) * (GD_W - 80));
-    y = 136 + Math.floor(hash(i * 6.91) * 40);
-    if(i % 3 === 0){
-      g.fillStyle = '#4a4d52'; g.fillRect(x, y, 5, 3);
-      g.fillStyle = '#5c6067'; g.fillRect(x, y, 5, 1);
-      g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, y + 3, 6, 1);
-    } else if(i % 3 === 1){
-      g.fillStyle = '#2f4230'; g.fillRect(x - 3, y - 2, 8, 4);
-      g.fillStyle = '#3a5138'; g.fillRect(x - 2, y - 4, 6, 3);
-      g.fillStyle = '#44603f'; g.fillRect(x - 1, y - 5, 3, 2);
-    } else {
-      g.fillStyle = '#3d3a34'; g.fillRect(x, y, 1, 5);
-      g.fillStyle = '#8a7a4a'; g.fillRect(x - 1, y - 1, 3, 2);
-    }
+  /* 王宫前的守护线 */
+  for(i = 0; i < 14; i++){
+    g.fillStyle = 'rgba(226,120,110,.18)';
+    g.fillRect(112, GD_PBASE - 62 + i * 7, 2, 3);
   }
 
-  // 守护线
-  for(i = 0; i < 20; i++){
-    g.fillStyle = 'rgba(226,120,110,.20)';
-    g.fillRect(60, 104 + i * 4, 1, 2);
-  }
+  /* 王宫 */
+  g.save();
+  g.translate(34, GD_PBASE); g.scale(1.3, 1.3); g.translate(-34, -GD_PBASE);
+  gdPalace(g, 34, GD_PBASE);
+  g.restore();
 
-  // 王宫
-  gdPalace(g, 6, 124);
+  /* 塔位 */
+  for(i = 0; i < GD_SLOTS.length; i++) gdSlotPaint(g, i);
 
-  // 上排塔位（城墙后）
-  for(i = 0; i < 3; i++) gdSlotPaint(g, i);
-
-  // 敌人
+  /* 敌人 */
   for(i = 0; i < gdEnemies.length; i++) gdFoeDraw(g, gdEnemies[i]);
 
-  // 下排塔位（前景）
-  for(i = 3; i < 6; i++) gdSlotPaint(g, i);
-
-  // 弹道
+  /* 弹道 */
   for(i = 0; i < gdShots.length; i++){
     var sh = gdShots[i];
     var k = Math.min(1, sh.t / sh.life);
@@ -3378,14 +4541,17 @@ function gdDraw(){
     }
   }
 
-  // 清波提示
+  /* 清波提示 */
   if(gdB.run && gdEnemies.length === 0 && gdSpawnLeft <= 0){
-    g.fillStyle = 'rgba(255,255,255,.65)';
-    g.font = '8px monospace'; g.textAlign = 'center';
-    g.fillText('CLEAR', GD_W / 2, 60);
+    g.fillStyle = 'rgba(255,255,255,.72)';
+    g.font = '13px monospace'; g.textAlign = 'center';
+    g.fillText('CLEAR', GD_W / 2, 200);
+    g.textAlign = 'left';
   }
-  g.textAlign = 'left';
+
+  gdVignette(g);
 }
+
 /* =========================================================
    战事：远征（兵团养成 + 派遣）
    ========================================================= */
@@ -3393,7 +4559,7 @@ var EXP_UNITS = [
   { id:'inf',  name:'步兵', mark:'步', res:'gold',  base:120, w:1.0, scale:1.18, desc:'持盾方阵，最便宜的主力' },
   { id:'arc',  name:'弓手', mark:'弓', res:'wood',  base:90,  w:1.6, scale:1.18, desc:'远程压制，性价比高' },
   { id:'cav',  name:'骑兵', mark:'骑', res:'stone', base:150, w:2.4, scale:1.18, desc:'重甲冲锋，战力厚实' },
-  { id:'mage', name:'法师', mark:'法', res:'crown', base:3,   w:5.0, scale:1.42, desc:'禁咒轰击，用王冠供养' }
+  { id:'mage', name:'法师', mark:'法', res:'gold',  base:240, w:5.0, scale:1.32, desc:'禁咒轰击，单兵战力最高' }
 ];
 var EXP_REGIONS = [
   { id:'r1', idx:1, name:'边境哨所', power:8,     secs:45,   k:1.6, crown:0, desc:'流寇出没的破哨站' },
@@ -3417,6 +4583,8 @@ function expState(){
   if(!S.exp.active || !S.exp.active.length) S.exp.active = S.exp.active || [];
   if(!S.exp.slots) S.exp.slots = 1;
   if(!S.exp.train) S.exp.train = { inf:0, arc:0, cav:0, mage:0 };
+  if(!S.exp.star) S.exp.star = { inf:0, arc:0, cav:0, mage:0 };
+  if(!S.armory) S.armory = { bow:0, eye:0, wall:0 };
   if(!S.exp.genLv) S.exp.genLv = {};
   if(typeof S.exp.gen !== 'string') S.exp.gen = '';
   return S.exp;
@@ -3454,13 +4622,13 @@ function expPower(){
   for(var i = 0; i < EXP_UNITS.length; i++){
     var u = EXP_UNITS[i];
     var lv = (S.army && S.army[u.id]) || 0;
-    raw += lv * u.w * (1 + (e.train[u.id] || 0) * 0.08);
+    raw += lv * u.w * (1 + (e.train[u.id] || 0) * 0.08) * (1 + (e.star[u.id] || 0) * 0.15);
   }
   var mult = (1 + (S.buildings.barracks || 0) * 0.03)
            * (1 + (S.buildings.observatory || 0) * 0.04)
            * (1 + tLv('march') * 0.04)
            * (1 + kingLv('might') * 0.01);
-  return raw * mult * (1 + expGenBonus('power'));
+  return raw * mult * (1 + expGenBonus('power')) * (1 + guardPowerBonus());
 }
 function expNeed(r){
   var e = expState();
@@ -3468,7 +4636,6 @@ function expNeed(r){
 }
 function expUnitCost(u){
   var lv = (S.army && S.army[u.id]) || 0;
-  if(u.res === 'crown') return Math.ceil(u.base * Math.pow(1.42, lv));
   return Math.ceil(warPrice(u.res, u.base, u.base / 8) * Math.pow(u.scale, lv));
 }
 function expDur(r){
@@ -3479,7 +4646,7 @@ function expDur(r){
 function expGain(r){
   var p = production();
   var done = expState().done[r.id] || 0;
-  var k = r.k * (1 + kingLv('glory') * 0.02) * (1 + (S.buildings.palace || 0) * 0.08) * (1 + (S.buildings.bell || 0) * 0.05);
+  var k = r.k * (1 + kingLv('glory') * 0.01) * (1 + (S.buildings.palace || 0) * 0.08) * (1 + (S.buildings.bell || 0) * 0.05);
   k *= (1 + expGenBonus('loot')) * (1 + Math.min(1.0, done * 0.08));
   return { gold: p.gold * r.secs * k, wood: p.wood * r.secs * k * 0.6, stone: p.stone * r.secs * k * 0.6 };
 }
@@ -3495,6 +4662,27 @@ function expHire(id){
   blip(560, 0.06, 0.05);
   expUpdateUI();
   updateUI();
+}
+var STAR_MAX = 5, STAR_COST = [30, 45, 65, 90, 120];
+function expStar(id){ return expState().star[id] || 0; }
+function expStarCost(id){
+  var lv = expStar(id);
+  return lv >= STAR_MAX ? 0 : STAR_COST[lv];
+}
+function expStarUp(id){
+  var u = expUnit(id), e = expState();
+  var tl = e.train[u.id] || 0;
+  if(tl < EXP_TRAIN_MAX){ toast(u.name + ' 要先训练到 ' + EXP_TRAIN_MAX + ' 级'); return; }
+  var c = expStarCost(u.id);
+  if(!c){ toast(u.name + ' 已经满星'); return; }
+  if((S.merit || 0) < c){ toast('战功不足，进阶需要 ' + c + ' 战功'); return; }
+  S.merit -= c;
+  e.star[u.id] = expStar(u.id) + 1;
+  toast(u.name + ' 进阶 ★' + e.star[u.id] + ' · 战力 +15%');
+  blip(760, 0.09, 0.05);
+  expUpdateUI();
+  updateUI();
+  saveGame();
 }
 function expTrainCost(u){
   var e = expState();
@@ -3537,6 +4725,36 @@ function expSend(id){
   expUpdateUI();
   updateUI();
   saveGame();
+}
+/* 自动派遣：有空位就出发。王冠首通 > 单位时间收益 */
+function expAutoStep(){
+  var e = expState();
+  if(!e.active || e.active.length >= e.slots) return false;
+  var pw = expPower(), best = null, i, r, need, g, dur, score, bestScore = -1;
+  var flying = {}, a;
+  for(i = 0; i < e.active.length; i++){ a = e.active[i]; flying[a.id] = true; }
+  for(i = 0; i < EXP_REGIONS.length; i++){
+    r = EXP_REGIONS[i];
+    if(!r.crown || (e.done[r.id] || 0) > 0) continue;
+    if(flying[r.id]) continue;   // 已经在路上的王冠不用重复抢
+    need = expNeed(r);
+    if(pw < need) continue;
+    if(!best || need > expNeed(best)) best = r;
+  }
+  if(!best){
+    for(i = 0; i < EXP_REGIONS.length; i++){
+      r = EXP_REGIONS[i];
+      need = expNeed(r);
+      if(pw < need) continue;
+      g = expGain(r);
+      dur = Math.max(1, expDur(r));
+      score = (g.gold + (g.wood + g.stone) * 0.5 + expMerit(r) * 60) / dur;
+      if(score > bestScore){ bestScore = score; best = r; }
+    }
+  }
+  if(!best) return false;
+  expSend(best.id);
+  return true;
 }
 function expTick(){
   var e = expState();
@@ -3600,6 +4818,22 @@ function expRenderRows(){
         '<div class="a-btns">' +
           '<button type="button" data-unit="' + u.id + '">扩 编<span class="cn" id="ac-' + u.id + '">—</span></button>' +
           '<button type="button" data-train="' + u.id + '">训 练<span class="cn" id="at-' + u.id + '">—</span></button>' +
+          '<button type="button" data-star="' + u.id + '">进 阶<span class="cn" id="as-' + u.id + '">—</span></button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  var milBox = document.getElementById('armoryList');
+  if(milBox){
+    milBox.innerHTML = MIL_ITEMS.map(function(it){
+      return '<div class="attr" style="background:linear-gradient(90deg,#241a3d,#1b1430)">' +
+        '<div class="a-icon">' + it.mark + '</div>' +
+        '<div class="a-body">' +
+          '<div class="a-name">' + it.name + ' <span class="a-lv" id="ml-' + it.id + '">Lv 0</span></div>' +
+          '<div class="a-desc" id="md-' + it.id + '">' + it.desc + '</div>' +
+        '</div>' +
+        '<div class="a-btns" style="flex:0 0 108px;width:108px">' +
+          '<button type="button" data-mil="' + it.id + '">升 级<span class="cn" id="mc-' + it.id + '">—</span></button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -3636,6 +4870,240 @@ function expRenderRows(){
   }
   expRowsMade = true;
 }
+/* =========================================================
+   远征画面：军队从王宫出城
+   ========================================================= */
+var exCtx = null, exClock = 0, exStars = null, exAnim = 0;
+var EX_W = 720, EX_H = 300, EX_GY = 250;
+function exPx(g, c, x, y, w, h){ g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+function exActiveCount(){
+  try { return (expState().active || []).length; } catch(e){ return 0; }
+}
+function exKnight(g, x, y, fr, cap){
+  var lo = (fr % 2) ? 3 : 0;
+  g.fillStyle = 'rgba(0,0,0,.36)';
+  g.beginPath(); g.ellipse(x - 1, y + 1, 9, 2.8, 0, 0, 6.2832); g.fill();
+  if(cap){
+    var sw = (fr % 2) ? 2 : 0;
+    exPx(g, '#8c3a33', x + 4, y - 26, 7, 17 - sw);
+    exPx(g, '#a84a3d', x + 4, y - 26, 3, 17 - sw);
+  }
+  /* 腿 */
+  exPx(g, '#5b4f86', x - 6, y - 11, 5, 8 - lo);
+  exPx(g, '#5b4f86', x + 2, y - 11 + lo, 5, 8 - lo);
+  exPx(g, '#241c33', x - 7, y - 4 - lo, 6, 4);
+  exPx(g, '#241c33', x + 1, y - 4, 6, 4);
+  /* 躯干 */
+  exPx(g, cap ? '#5b4a8c' : '#4c3f74', x - 6, y - 25, 13, 14);
+  exPx(g, cap ? '#7a66b0' : '#67589a', x - 6, y - 25, 3, 14);
+  exPx(g, '#332a52', x - 6, y - 13, 13, 2);
+  exPx(g, '#c9a24a', x - 1, y - 13, 3, 2);
+  exPx(g, '#8a90ab', x - 7, y - 25, 3, 4);
+  exPx(g, '#8a90ab', x + 5, y - 25, 3, 4);
+  /* 头与盔 */
+  exPx(g, '#e8c39a', x - 3, y - 32, 7, 7);
+  exPx(g, '#c9a479', x - 3, y - 27, 7, 1);
+  exPx(g, '#2a1f34', x - 2, y - 29, 1, 2);
+  exPx(g, '#2a1f34', x + 2, y - 29, 1, 2);
+  exPx(g, '#9aa3bd', x - 4, y - 36, 9, 5);
+  exPx(g, '#b9c1d8', x - 4, y - 36, 9, 1);
+  exPx(g, '#7c849b', x - 1, y - 32, 2, 4);
+  if(cap) exPx(g, '#d8594f', x - 1, y - 40, 3, 5);
+  /* 盾 */
+  exPx(g, '#6d4a2e', x - 12, y - 25, 6, 12);
+  exPx(g, '#8f6440', x - 11, y - 24, 4, 10);
+  exPx(g, '#b98a5c', x - 11, y - 24, 4, 1);
+  exPx(g, '#e0b95f', x - 10, y - 20, 2, 3);
+  /* 长枪 */
+  exPx(g, '#6a5a86', x + 8, y - 41, 2, 34);
+  exPx(g, '#cfd6e2', x + 7, y - 45, 4, 5);
+  exPx(g, '#8f97b0', x + 7, y - 46, 4, 1);
+}
+function exBanner(g, x, y, fr){
+  var lo = (fr % 2) ? 3 : 0;
+  g.fillStyle = 'rgba(0,0,0,.36)';
+  g.beginPath(); g.ellipse(x - 1, y + 1, 9, 2.8, 0, 0, 6.2832); g.fill();
+  exPx(g, '#5b4f86', x - 6, y - 11, 5, 8 - lo);
+  exPx(g, '#5b4f86', x + 2, y - 11 + lo, 5, 8 - lo);
+  exPx(g, '#241c33', x - 7, y - 4 - lo, 6, 4);
+  exPx(g, '#241c33', x + 1, y - 4, 6, 4);
+  exPx(g, '#4c3f74', x - 6, y - 25, 13, 14);
+  exPx(g, '#67589a', x - 6, y - 25, 3, 14);
+  exPx(g, '#332a52', x - 6, y - 13, 13, 2);
+  exPx(g, '#e8c39a', x - 3, y - 32, 7, 7);
+  exPx(g, '#9aa3bd', x - 4, y - 36, 9, 5);
+  exPx(g, '#b9c1d8', x - 4, y - 36, 9, 1);
+  exPx(g, '#8f97b0', x + 2, y - 56, 2, 52);
+  var w = fr % 2;
+  exPx(g, '#c8483c', x + 4, y - 55, 20 - w, 12);
+  exPx(g, '#e2665a', x + 4, y - 52, 20 - w, 3);
+  exPx(g, '#8f3329', x + 4, y - 45, 20 - w, 2);
+  exPx(g, '#ffcf5c', x + 10, y - 51, 3, 5);
+}
+function exInit(){
+  var cvs = document.getElementById('exCanvas');
+  if(!cvs) return;
+  exCtx = cvs.getContext('2d');
+  if(exCtx) exCtx.imageSmoothingEnabled = false;
+  exStars = [];
+  for(var i = 0; i < 80; i++){
+    exStars.push({
+      x: hash(i * 7.31 + 0.7) * EX_W,
+      y: 6 + hash(i * 3.17 + 1.3) * 100,
+      big: hash(i * 5.73 + 2.1) > 0.84,
+      p: hash(i * 2.11 + 3.7) * 6.283
+    });
+  }
+  exDraw();
+}
+function exDraw(){
+  var g = exCtx;
+  if(!g) return;
+  var W = EX_W, H = EX_H, GY = EX_GY, t = exClock, i, x, y;
+  var fr = Math.floor(t * 5) % 2;
+
+  /* 夜空 */
+  var sky = g.createLinearGradient(0, 0, 0, 152);
+  sky.addColorStop(0, '#0b0816');
+  sky.addColorStop(0.55, '#1b1530');
+  sky.addColorStop(1, '#382b53');
+  g.fillStyle = sky; g.fillRect(0, 0, W, 152);
+
+  if(exStars){
+    for(i = 0; i < exStars.length; i++){
+      var st = exStars[i];
+      var a = 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.9 + st.p));
+      g.fillStyle = 'rgba(255,244,214,' + a.toFixed(2) + ')';
+      g.fillRect(Math.round(st.x), Math.round(st.y), st.big ? 2 : 1, st.big ? 2 : 1);
+    }
+  }
+  for(i = 0; i < 3; i++){
+    x = ((t * (6 + i * 3) + i * 270) % (W + 260)) - 130;
+    g.fillStyle = 'rgba(148,130,198,.06)';
+    g.fillRect(Math.round(x), 24 + i * 20, 210, 8);
+    g.fillRect(Math.round(x + 44), 17 + i * 20, 120, 5);
+  }
+
+  g.fillStyle = 'rgba(255,236,198,.06)';
+  g.beginPath(); g.arc(600, 52, 38, 0, 6.2832); g.fill();
+  g.fillStyle = '#f5e9c8';
+  g.beginPath(); g.arc(600, 52, 17, 0, 6.2832); g.fill();
+  g.fillStyle = '#e2d2a8';
+  g.beginPath(); g.arc(594, 47, 4, 0, 6.2832); g.fill();
+  g.beginPath(); g.arc(607, 59, 3, 0, 6.2832); g.fill();
+
+  /* 远山 */
+  function hill(baseY, col, amp, seed){
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(0, baseY + 46);
+    for(var hx = 0; hx <= W; hx += 20){
+      g.lineTo(hx, baseY - (Math.sin(hx * 0.0055 + seed) * amp + Math.sin(hx * 0.017 + seed * 1.7) * amp * 0.42));
+    }
+    g.lineTo(W, baseY + 46); g.closePath(); g.fill();
+  }
+  hill(126, '#241d3d', 15, 1.1);
+  hill(142, '#1b1530', 9, 3.4);
+
+  /* 远处山林剪影 */
+  for(i = 0; i < 54; i++){
+    x = (i * 14 + 7) % W;
+    var fh = 7 + (i % 4) * 3;
+    g.fillStyle = (i % 3) ? '#141026' : '#17122b';
+    g.beginPath(); g.moveTo(x, 153); g.lineTo(x + 5, 153 - fh); g.lineTo(x + 10, 153); g.closePath(); g.fill();
+  }
+
+  /* 草地 */
+  var grd = g.createLinearGradient(0, 150, 0, H);
+  grd.addColorStop(0, '#1f3729'); grd.addColorStop(0.35, '#172a1e'); grd.addColorStop(1, '#0e1811');
+  g.fillStyle = grd; g.fillRect(0, 150, W, H - 150);
+  for(i = 0; i < 260; i++){
+    x = hash(i * 1.77) * W;
+    y = 154 + hash(i * 4.13 + 2) * (H - 158);
+    g.fillStyle = hash(i * 2.31) > 0.5 ? '#264834' : '#2d5439';
+    g.fillRect(Math.round(x), Math.round(y), 2, 1);
+  }
+  for(i = 0; i < 26; i++){
+    x = hash(i * 6.11 + 3) * W;
+    y = 168 + hash(i * 2.87 + 5) * (H - 186);
+    g.fillStyle = '#22402c'; g.fillRect(x, y - 5, 2, 5);
+    g.fillStyle = '#2c5136'; g.fillRect(x - 2, y - 8, 6, 4);
+  }
+
+  /* 王道 */
+  g.fillStyle = '#221b34'; g.fillRect(0, GY - 32, W, 46);
+  g.fillStyle = '#382e4b'; g.fillRect(0, GY - 29, W, 40);
+  g.fillStyle = '#423a57'; g.fillRect(0, GY - 25, W, 32);
+  for(i = 4; i < W; i += 12){
+    g.fillStyle = (Math.floor(i / 12) % 2) ? '#4f4768' : '#494160';
+    g.fillRect(i + Math.round((hash(i) - 0.5) * 5), GY - 16 + Math.round((hash(i * 3.7) - 0.5) * 14), 6, 4);
+  }
+
+  /* 王宫 */
+  var px = 528, pbase = 252;
+  g.save(); g.translate(px, pbase); g.scale(1.7, 1.7); gdPalace(g, 0, 0); g.restore();
+  g.fillStyle = 'rgba(255,190,92,.12)';
+  g.fillRect(px + 28, pbase - 34, 28, 34);
+  g.fillStyle = 'rgba(255,214,132,.10)';
+  g.fillRect(px + 34, pbase - 20, 16, 20);
+
+  /* 队列 */
+  var active = exActiveCount();
+  var march = active > 0;
+  var gateX = px + 42;
+  var list = [];
+  for(i = 0; i < 9; i++){
+    var lane = i % 2, row = (i - lane) / 2;
+    var by = pbase - 3 + lane * 13;
+    if(march){
+      var dist = (t * 30 + row * 54 + lane * 28 + 26) % 660;
+      x = gateX - dist;
+      if(x > gateX + 8 || x < -26) continue;
+      by += (fr ? 1 : 0);
+    } else {
+      x = gateX - 34 - row * 30 - lane * 13;
+      by += (Math.sin(t * 1.6 + i) > 0.6) ? 1 : 0;
+    }
+    list.push({ x: x, y: by, i: i });
+  }
+  list.sort(function(a, b){ return a.y - b.y; });
+
+  var front = null;
+  for(i = 0; i < list.length; i++){
+    var it = list[i];
+    if(march){
+      g.fillStyle = 'rgba(196,184,216,.05)';
+      g.beginPath(); g.arc(it.x + 14, it.y - 2, 7 + (i % 3) * 2, 0, 6.2832); g.fill();
+      g.fillStyle = 'rgba(196,184,216,.03)';
+      g.beginPath(); g.arc(it.x + 24, it.y - 4, 11, 0, 6.2832); g.fill();
+    }
+    if(it.i === 1) exBanner(g, it.x, it.y, fr);
+    else exKnight(g, it.x, it.y, fr, it.i === 0);
+    if(!front || it.x < front.x) front = it;
+  }
+
+  if(front && march){
+    var flick = 0.55 + 0.25 * Math.sin(t * 9);
+    g.fillStyle = 'rgba(255,178,86,' + (0.11 * flick).toFixed(2) + ')';
+    g.beginPath(); g.arc(front.x - 12, front.y - 22, 30, 0, 6.2832); g.fill();
+    exPx(g, '#8b7bb0', front.x - 12, front.y - 30, 2, 28);
+    exPx(g, '#ffb24a', front.x - 13, front.y - 38, 4, 8);
+    exPx(g, '#ffe9a8', front.x - 12, front.y - 41, 2, 4);
+  }
+
+  var vg = g.createRadialGradient(W / 2, 160, 180, W / 2, 160, 430);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,.36)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+  var cap = document.getElementById('exCap');
+  if(cap){
+    var txt = march
+      ? ('军队出城远征 · 在途 ' + active + ' 队 · 总战力 ' + fmt(expPower()))
+      : ('王宫广场 · 军队整装待发 · 总战力 ' + fmt(expPower()));
+    if(cap.textContent !== txt) cap.textContent = txt;
+  }
+}
+
 function expUpdateUI(){
   if(!expRowsMade) expRenderRows();
   var e = expState();
@@ -3672,8 +5140,48 @@ function expUpdateUI(){
       tBtn.disabled = !canT;
       tBtn.classList.toggle('can', canT);
     }
+    var stN = expStar(u.id), sc2 = expStarCost(u.id);
+    var sEl = document.getElementById('as-' + u.id);
+    if(sEl) sEl.textContent = tl < EXP_TRAIN_MAX ? '需练满' : (sc2 ? sc2 + ' 战功' : '已满星');
+    var sBtn = document.querySelector('[data-star="' + u.id + '"]');
+    if(sBtn){
+      var canS = tl >= EXP_TRAIN_MAX && sc2 > 0 && (S.merit || 0) >= sc2;
+      sBtn.disabled = !canS;
+      sBtn.classList.toggle('can', canS);
+    }
+    if(lvEl){
+      var starTxt = stN > 0 ? ' · ★' + stN : '';
+      lvEl.textContent = '兵力 ' + lv + ' 人 · 训练 ' + tl + ' 级' + starTxt;
+    }
   }
 
+  var ms = milState();
+  for(var mi = 0; mi < MIL_ITEMS.length; mi++){
+    var it = MIL_ITEMS[mi], mlv = ms[it.id] || 0, mc = milCost(it.id);
+    var mlEl = document.getElementById('ml-' + it.id);
+    if(mlEl) mlEl.textContent = 'Lv ' + mlv + ' / ' + MIL_MAX;
+    var mdEl = document.getElementById('md-' + it.id);
+    if(mdEl){
+      var cur = it.flat ? ('耐久上限 +' + (mlv * it.flat)) : ('+' + (mlv * it.pct) + '%');
+      var nxt = mlv >= MIL_MAX ? ' · 已满级'
+        : (it.flat ? ' → +' + ((mlv + 1) * it.flat) : ' → +' + ((mlv + 1) * it.pct) + '%');
+      mdEl.textContent = it.desc + ' ' + cur + nxt;
+    }
+    var mcEl = document.getElementById('mc-' + it.id);
+    if(mcEl) mcEl.textContent = mc ? mc + ' 战功' : '已满级';
+    var mBtn = document.querySelector('[data-mil="' + it.id + '"]');
+    if(mBtn){
+      var canM = mc > 0 && (S.merit || 0) >= mc;
+      mBtn.disabled = !canM;
+      mBtn.classList.toggle('can', canM);
+    }
+  }
+  var linkEl = document.getElementById('ex-link');
+  if(linkEl){
+    var gb = gdState().best || 0;
+    linkEl.innerHTML = '守卫最高 <b>' + gb + '</b> 波 · 远征战力 <b>+' + Math.round(guardPowerBonus() * 100) + '%</b>（每波 +0.5%，封顶 +50%）' +
+      '｜战功换军械，军械永久加强守卫';
+  }
   var wins = expTotalWins();
   for(var gi = 0; gi < EXP_GENERALS.length; gi++){
     var g = EXP_GENERALS[gi];
@@ -3770,6 +5278,7 @@ function bindWar(){
     if(!b) return;
     if(b.hasAttribute('data-gdbuild')) gdBuild(gdSel, b.getAttribute('data-gdbuild'));
     else if(b.hasAttribute('data-gdup')) gdUpgrade(gdSel);
+    else if(b.hasAttribute('data-gddel')) gdDelTap();
   });
   var armyBox = document.getElementById('armyList');
   if(armyBox) armyBox.addEventListener('click', function(ev){
@@ -3779,6 +5288,15 @@ function bindWar(){
     if(id) expHire(id);
     var tid = b.getAttribute('data-train');
     if(tid) expTrain(tid);
+    var sid = b.getAttribute('data-star');
+    if(sid) expStarUp(sid);
+  });
+  var milBoxEl = document.getElementById('armoryList');
+  if(milBoxEl) milBoxEl.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button') : null;
+    if(!b) return;
+    var mid = b.getAttribute('data-mil');
+    if(mid) milUp(mid);
   });
   var genBox = document.getElementById('genList');
   if(genBox) genBox.addEventListener('click', function(ev){
@@ -3797,20 +5315,15 @@ function bindWar(){
   var slotBtn = document.getElementById('ex-slot');
   if(slotBtn) slotBtn.addEventListener('click', expBuySlot);
 
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tab){
-    tab.addEventListener('click', function(){
-      var name = tab.getAttribute('data-tab');
-      gdOpen = (name === 'guard');
-      expOpen = (name === 'exp');
-      if(gdOpen){
-        gdDraw();
-        gdRenderBuild();
-        gdUpdateUI();
-      }
-      if(expOpen) expUpdateUI();
-    });
-  });
   syncWarLock();
+  var gdFitT = 0;
+  function onGdResize(){
+    if(!gdOpen) return;
+    clearTimeout(gdFitT);
+    gdFitT = setTimeout(function(){ gdFit(); gdDraw(); gdRenderBuild(); }, 120);
+  }
+  window.addEventListener('resize', onGdResize);
+  window.addEventListener('orientationchange', onGdResize);
 }
 /* =========================================================
    主循环
@@ -3859,7 +5372,11 @@ function loop(now){
   sceneTimer += dt;
   if(sceneTimer > 0.12){
     sceneTimer = 0;
-    drawScene();
+    if(!gdOpen && !expOpen) drawScene();
+  }
+  if(expOpen){
+    exAnim += dt;
+    if(exAnim > 0.09){ exClock += exAnim; exAnim = 0; exDraw(); }
   }
 
   requestAnimationFrame(loop);
@@ -3919,14 +5436,20 @@ function bindEvents(){
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tab){
     tab.addEventListener('click', function(){
       var name = tab.getAttribute('data-tab');
-      if((name === 'guard' || name === 'exp') && !warUnlocked()){
-        toast('守卫与远征需兵营 100 级、王宫 100 级');
+      if((name === 'guard' || name === 'exp') && warLocked(name)){
+        toast('未解锁 · ' + warLockText(name));
         return;
       }
       Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.classList.remove('active'); });
       tab.classList.add('active');
       Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){ p.classList.remove('active'); });
       $('#panel-' + name).classList.add('active');
+      var isGuard = (name === 'guard'), isExp = (name === 'exp');
+      gdOpen = isGuard;
+      expOpen = isExp;
+      document.body.classList.toggle('war-mode', isGuard || isExp);
+      if(isGuard){ gdFit(); gdSel = -1; gdDraw(); gdRenderBuild(); gdUpdateUI(); }
+      if(isExp){ exDraw(); expUpdateUI(); }
       updateUI();
       if(name === 'set') updateStats();
     });
@@ -4021,6 +5544,7 @@ function init(){
   renderKing();
   expRenderRows();
   gdReset();
+  exInit();
   updateUI();
   drawScene();
 
